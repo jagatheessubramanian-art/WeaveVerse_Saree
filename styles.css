@@ -933,6 +933,33 @@ footer{ background:var(--maroon-deep); color:var(--gold-light); padding:80px 0 3
 
 /* 3. TABLETS PORTRAIT & LARGE PHONES (641px to 768px) */
 @media (max-width: 768px){
+  body{ padding-bottom:68px; }
+  .nav{
+    top:auto !important;
+    bottom:0 !important;
+    background:var(--cream-soft) !important;
+    padding:10px 0 calc(10px + env(safe-area-inset-bottom)) !important;
+    border-top:1px solid var(--line);
+    border-bottom:none !important;
+    box-shadow:0 -4px 20px rgba(43,27,18,.12);
+  }
+  .nav .wrap{ padding:0 16px; }
+  .nav .brand{ color:var(--maroon-deep) !important; font-size:21px; }
+  .nav .nav-icons{ color:var(--maroon-deep) !important; gap:12px; }
+  .nav-user-wrap .user-dropdown-menu{
+    top:auto;
+    bottom:calc(100% + 14px);
+    transform:translateY(-8px);
+  }
+  .nav-user-wrap:hover .user-dropdown-menu, .user-dropdown-menu.open{
+    transform:translateY(0);
+  }
+  .contact-hero{ padding-top:56px; }
+  .contact-float-actions{
+    right:14px !important;
+    bottom:calc(82px + env(safe-area-inset-bottom)) !important;
+    z-index:120 !important;
+  }
   .nav-links{ display:none; }
   .mobile-nav-btn{ display:block; }
   .hero-content{ padding-bottom:70px; }
@@ -2085,10 +2112,11 @@ footer{ background:var(--maroon-deep); color:var(--gold-light); padding:80px 0 3
   position: fixed;
   right: 22px;
   bottom: 24px;
-  z-index: 95;
+  z-index: 120;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  pointer-events: auto;
 }
 .float-action-btn {
   width: 52px;
@@ -2098,6 +2126,9 @@ footer{ background:var(--maroon-deep); color:var(--gold-light); padding:80px 0 3
   align-items: center;
   justify-content: center;
   color: #FFFFFF;
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   box-shadow: 0 10px 24px rgba(43, 27, 18, 0.28);
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
 }
@@ -2120,7 +2151,7 @@ footer{ background:var(--maroon-deep); color:var(--gold-light); padding:80px 0 3
 @media (max-width: 600px) {
   .contact-float-actions {
     right: 14px;
-    bottom: 18px;
+    bottom: calc(82px + env(safe-area-inset-bottom));
     gap: 10px;
   }
   .float-action-btn {
