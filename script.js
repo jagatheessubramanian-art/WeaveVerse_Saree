@@ -63,6 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let loaderDone = false;
   function tryHideLoader() {
     if (loader && loaderDone && authAllowed) {
+      loader.style.pointerEvents = 'none';
       loader.classList.add('fade-out');
     }
   }
