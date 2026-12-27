@@ -82,16 +82,18 @@
       <li class="nav-lang-item">
         <button type="button" class="nav-lang-toggle" id="nav-lang-toggle" aria-haspopup="true" aria-expanded="false">
           <svg class="nav-3d-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="9.2" fill="url(#wvGoldSide)" stroke="url(#wvGoldEdge)" stroke-width="0.6"/>
-            <ellipse cx="12" cy="12" rx="4.2" ry="9.2" fill="none" stroke="#FFF5D1" stroke-width="1"/>
-            <path d="M3.2 9.2h17.6M3.2 14.8h17.6" stroke="#FFF5D1" stroke-width="0.9" fill="none"/>
-            <circle cx="12" cy="12" r="9.2" fill="url(#wvGoldShine)" opacity="0.22"/>
+            <path d="M12 2.4l2.1 1.7 2.7-.2.9 2.5 2.5.9-.2 2.7 1.7 2.1-1.7 2.1.2 2.7-2.5.9-.9 2.5-2.7-.2L12 21.6l-2.1-1.7-2.7.2-.9-2.5-2.5-.9.2-2.7L2.4 12l1.7-2.1-.2-2.7 2.5-.9.9-2.5 2.7.2L12 2.4z" fill="url(#wvGoldSide)" stroke="url(#wvGoldEdge)" stroke-width="0.6"/>
+            <circle cx="12" cy="12" r="4.6" fill="url(#wvGoldTop)" stroke="url(#wvGoldEdge)" stroke-width="0.6"/>
+            <circle cx="12" cy="12" r="2.2" fill="url(#wvMaroonAccent)"/>
           </svg>
-          <span>Language</span>
+          <span>Settings</span>
         </button>
         <div class="lang-dropdown-menu" id="lang-dropdown-menu" role="menu">
-          <button type="button" class="lang-btn lang-option active" data-lang="en" role="menuitem">English</button>
-          <button type="button" class="lang-btn lang-option" data-lang="ta" role="menuitem">தமிழ் (Tamil)</button>
+          <div class="settings-section-label">Language</div>
+          <div class="settings-lang-row">
+            <button type="button" class="lang-btn settings-lang-btn active" data-lang="en" role="menuitem">EN</button>
+            <button type="button" class="lang-btn settings-lang-btn" data-lang="ta" role="menuitem">தமிழ்</button>
+          </div>
         </div>
       </li>
       <li><a href="#reviews">Reviews</a></li>
