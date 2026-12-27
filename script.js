@@ -6,6 +6,8 @@ import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   signOut,
   onAuthStateChanged,
   updateProfile,
@@ -2457,10 +2459,31 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+    // Handle returning Google redirect sign-in (fallback when popup is blocked)
+    getRedirectResult(auth)
+      .then(async (cred) => {
+        if (cred && cred.user) {
+          currentUser = await syncUserProfile(cred.user);
+          saveCurrentUser();
+          showToast(`Welcome, ${currentUser.name}!`);
+          setTimeout(() => {
+            window.location.href = currentUser.role === 'admin' ? 'admin.html' : 'index.html';
+          }, 500);
+        }
+      })
+      .catch((err) => {
+        console.warn('Google redirect sign-in failed:', err.code || err.message);
+        if (err && err.code) {
+          showToast(`Google sign-in failed (${err.code}).`);
+        }
+      });
+
     // Google Sign-In Button
     const pageGoogleBtn = id('page-google-signin-btn');
     if (pageGoogleBtn) {
       pageGoogleBtn.addEventListener('click', async () => {
+        const origHtml = pageGoogleBtn.innerHTML;
+        pageGoogleBtn.disabled = true;
         try {
           const cred = await signInWithPopup(auth, googleProvider);
           currentUser = await syncUserProfile(cred.user);
@@ -2470,8 +2493,28 @@ document.addEventListener('DOMContentLoaded', () => {
             window.location.href = currentUser.role === 'admin' ? 'admin.html' : 'index.html';
           }, 500);
         } catch (err) {
-          console.warn('Google sign-in failed:', err.code || err.message);
-          showToast('Google sign-in was cancelled or failed.');
+          const code = err?.code || '';
+          console.warn('Google sign-in failed:', code, err?.message);
+          if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
+            showToast('Popup blocked — redirecting to Google Sign-In...');
+            try {
+              await signInWithRedirect(auth, googleProvider);
+              return;
+            } catch (redirectErr) {
+              console.warn('Google redirect fallback failed:', redirectErr?.code || redirectErr?.message);
+              showToast(`Google sign-in failed (${redirectErr?.code || 'redirect-error'}).`);
+            }
+          } else if (code === 'auth/unauthorized-domain') {
+            showToast(`Add "${window.location.hostname}" to Firebase Authorized Domains.`);
+          } else if (code === 'auth/operation-not-allowed') {
+            showToast('Enable Google Sign-In in Firebase Console → Authentication → Sign-in method.');
+          } else if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+            showToast('Google sign-in popup was closed.');
+          } else {
+            showToast(`Google sign-in failed${code ? ` (${code})` : ''}.`);
+          }
+          pageGoogleBtn.disabled = false;
+          pageGoogleBtn.innerHTML = origHtml;
         }
       });
     }
