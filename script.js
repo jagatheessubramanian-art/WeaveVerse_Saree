@@ -2816,123 +2816,291 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   initMobilePillNav();
 
-  /* ==================== 28. TAMIL / ENGLISH LANGUAGE SWITCHER ==================== */
+  /* ==================== 28. FULL-SITE TAMIL / ENGLISH LANGUAGE SWITCHER ==================== */
   function initLanguageSwitcher() {
     const STORAGE_KEY = 'weaveverse_lang';
     const textMap = {
-      // Navigation & Mobile Drawer
+      // Navigation & Chrome
       'Collections': 'தொகுப்புகள்',
       'Sarees': 'புடவைகள்',
       'Bridal 3D': 'திருமண 3D',
       'Occasion': 'விழாக்கள்',
+      'Language': 'மொழி',
+      'LANGUAGE': 'மொழி',
       'Reviews': 'மதிப்புரைகள்',
       'Contact': 'தொடர்பு',
+      'Home': 'முகப்பு',
       'Admin': 'நிர்வாகம்',
       'Admin Dashboard': 'நிர்வாகப் பலகை',
-      // Index Hero
+      'Guest User': 'விருந்தினர்',
+      'Role: Guest': 'பங்கு: விருந்தினர்',
+      'Sign Out': 'வெளியேறுக',
+      'Sign In / Register': 'உள்நுழை / பதிவு',
+      'Scroll': 'கீழே செல்க',
+      'SCROLL': 'கீழே செல்க',
+      'Silk Mark Certified Handloom': 'பட்டு முத்திரை சான்றளிக்கப்பட்ட கைத்தறி',
+
+      // Hero Section
       'Royal Heritage Collection 2026': 'அரச பாரம்பரியத் தொகுப்பு 2026',
-      'Woven by Time, Draped in Majesty': 'காலத்தால் நெய்யப்பட்டது, கம்பீரமாய் அணிவோம்',
+      'Woven by Time,': 'காலத்தால் நெய்யப்பட்டது,',
+      'Draped in Majesty': 'கம்பீரமாய் அணிவோம்',
       'Pure mulberry silks, real silver zari, and handloomed masterworks directly from India’s sacred weaving clusters.': 'இந்தியாவின் புகழ்பெற்ற நெசவு மையங்களிலிருந்து நேரடியாக வரும் தூய மல்பெரி பட்டு மற்றும் வெள்ளி ஜரிகை கைத்தறி புடவைகள்.',
       'Explore Collection': 'தொகுப்பைக் காண்க',
       'Meet Our Artisans': 'நெசவாளர்களைச் சந்திக்க',
-      // Sections
+
+      // Collections & Categories
       'Curated Collections': 'தேர்ந்தெடுக்கப்பட்ட தொகுப்புகள்',
       'This Season’s Weave': 'இந்தப் பருவ நெசவு',
+      'Three collections, each named for the season and light in which its silk was chosen.': 'ஒவ்வொரு பருவத்திற்கும் ஒளிக்கும் ஏற்ப தேர்ந்தெடுக்கப்பட்ட மூன்று சிறப்புப் பட்டுத் தொகுப்புகள்.',
+      'Bridal': 'திருமணம்',
+      'The Kanjivaram Edit': 'காஞ்சிவரம் சிறப்புத் தொகுப்பு',
+      'Festive': 'பண்டிகை',
+      'Banarasi Zari': 'பனாரசி ஜரிகை',
+      'Everyday': 'தினசரி',
+      'Chanderi Cotton': 'சந்தேரி பருத்தி',
+      'View Collection →': 'தொகுப்பைக் காண்க →',
+      'Explore Weaves': 'நெசவுகளை ஆராய்க',
       'Shop by Heritage Cluster': 'பாரம்பரிய நெசவுப் பகுதிகள்',
+      'All Weaves': 'அனைத்து நெசவுகள்',
+      '64 Masterpieces': '64 தலைசிறந்த படைப்புகள்',
+      'Kanchipuram': 'காஞ்சிபுரம்',
+      'Temple Borders': 'கோயில் கரைகள்',
+      'Banarasi': 'பனாரசி',
+      'Silver & Gold Zari': 'வெள்ளி & தங்க ஜரிகை',
+      'Chanderi': 'சந்தேரி',
+      'Translucent Weaves': 'மென்மையான நெசவுகள்',
+      'Organza': 'ஆர்கன்சா',
+      'Lightweight Sheen': 'இலகுவான பளபளப்பு',
+
+      // Trending Sarees & Products
       'Handcrafted Treasures': 'கைவினைப் பொக்கிஷங்கள்',
       'Trending Sarees': 'பிரபலமான புடவைகள்',
+      'Each saree takes between 10 to 45 days of patient hand-loom weaving.': 'ஒவ்வொரு புடவையும் 10 முதல் 45 நாட்கள் வரை பொறுமையாகக் கைத்தறியில் நெய்யப்படுகிறது.',
+      'Best Seller': 'சிறந்த விற்பனை',
+      '🌿 Silk Mark': '🌿 பட்டு முத்திரை',
+      'Royal Brocade': 'அரச ப்ரோகேட்',
+      '🌿 GI Tagged': '🌿 புவிசார் குறியீடு',
+      'Handspun': 'கைநூற்பு',
+      '🌿 Organic': '🌿 இயற்கை',
+      'New Season': 'புதிய பருவம்',
+      '🌿 Pure Silk': '🌿 தூய பட்டு',
+      'Maroon Temple Silk': 'அரக்குக் கோயில் பட்டு',
+      'Gold Zari Banarasi': 'தங்க ஜரிகை பனாரசி',
+      'Ivory Cotton Silk': 'தந்தநிற பருத்திப் பட்டு',
+      'Emerald Organza': 'மரகத ஆர்கன்சா',
+      'Varanasi': 'வாரணாசி',
+      'Mysore': 'மைசூர்',
+
+      // Bridal 3D Showcase
       'Royal Wedding Gallery': 'அரச திருமணக் காட்சியகம்',
       'For Your Most Beautiful Beginning': 'உங்கள் அழகான தொடக்கத்திற்கு',
+      'Handcrafted 3-shuttle Korvai Kanjivaram & pure Gold Zari Banarasi masterworks tailored for sacred wedding vows.': 'புனித திருமணத் தருணங்களுக்காக 3-ஷட்டில் கோர்வை காஞ்சிவரம் மற்றும் தூய தங்க ஜரிகை பனாரசி புடவைகள்.',
+      '✨ 100% Pure Mulberry Silk': '✨ 100% தூய மல்பெரி பட்டு',
+      '👑 Real Silver-Gold Zari': '👑 தூய வெள்ளி-தங்க ஜரிகை',
+      '📜 Certified Silk Mark': '📜 சான்றளிக்கப்பட்ட பட்டு முத்திரை',
       'Explore Bridal Collection →': 'திருமணத் தொகுப்பைக் காண்க →',
+      '✨ Royal Kanjivaram Bridal Drape · Certified Silk Mark': '✨ அரச காஞ்சிவரம் திருமணப் புடவை · பட்டு முத்திரை சான்று',
+
+      // Occasions
       'Drape for the Moment': 'தருணத்திற்கேற்ற புடவை',
       'Shop by Occasion': 'விழாவிற்கேற்ப வாங்குங்கள்',
       'Bridal & Weddings': 'திருமணப் புடவைகள்',
       'Diwali & Festivities': 'தீபாவளி & பண்டிகைகள்',
       'Evening Galas': 'மாலை விழாக்கள்',
       'Day Celebrations': 'பகல் கொண்டாட்டங்கள்',
+
+      // AI Saree Quiz
+      'Interactive Matchmaker': 'பொருத்தமான புடவை தேர்வு',
       'Find Your Perfect Drape': 'உங்களுக்குப் பொருத்தமான புடவை',
+      'Answer 3 quick questions to discover the exact handloom weave suited to your event and style preference.': 'உங்கள் விழாவிற்கும் விருப்பத்திற்கும் ஏற்ற கைத்தறிப் புடவையைக் கண்டறிய 3 கேள்விகளுக்குப் பதிலளிக்கவும்.',
+      'Question 01 / 03': 'கேள்வி 01 / 03',
+      'Question 02 / 03': 'கேள்வி 02 / 03',
+      'Question 03 / 03': 'கேள்வி 03 / 03',
+      'What is the primary occasion for your saree?': 'புடவையின் முக்கிய நிகழ்வு என்ன?',
+      'Grand Wedding / Reception': 'பெரிய திருமணம் / வரவேற்பு',
+      'Festive Celebration / Puja': 'பண்டிகை / பூஜை',
+      'Evening Cocktail / Gala': 'மாலை விருந்து / விழா',
+      'Formal Office / Executive Event': 'அலுவலக நிகழ்வு',
+      'Which fabric weight do you prefer?': 'எந்தத் துணி எடை உங்களுக்குப் பிடிக்கும்?',
+      'Heavy Rich Silk with Solid Drape': 'கனமான செழுமையான பட்டு',
+      'Medium Soft Silk with Natural Sheen': 'மிதமான மென்மையான பட்டு',
+      'Ultra-Light Translucent Organza/Cotton': 'மிக இலகுவான ஆர்கன்சா/பருத்தி',
+      'What color tone resonates with you today?': 'எந்த நிறம் உங்களுக்கு மிகவும் பிடிக்கும்?',
+      'Royal Deep Maroon / Crimson': 'அரக்கு / அடர் சிவப்பு',
+      'Luminous Gold Zari Brocade': 'ஒளிரும் தங்க ஜரிகை',
+      'Jewel Emerald Green / Royal Blue': 'மரகதப் பச்சை / அரச நீலம்',
+      'Pastel Ivory / Mint Green': 'வெளிர் தந்தம் / புதினாப் பச்சை',
+      'Your Perfect Match': 'உங்களுக்குச் சரியான தேர்வு',
+      'Kanchipuram Maroon Temple Silk': 'காஞ்சிபுரம் அரக்குக் கோயில் பட்டு',
+      'Handwoven three-shuttle mulberry silk featuring pure silver zari temple borders, woven by master weavers in Tamil Nadu.': 'தமிழ்நாட்டின் திறமையான நெசவாளர்களால் நெய்யப்பட்ட தூய வெள்ளி ஜரிகை கோயில் கரை மல்பெரிப் பட்டுப் புடவை.',
+      'View Your Match →': 'உங்கள் தேர்வைக் காண்க →',
+      'Retake Quiz': 'மீண்டும் தொடங்கவும்',
+
+      // Artisans & Timeline
+      'Living Heritage & Geography': 'வாழும் பாரம்பரியமும் புவியியலும்',
+      '8 Iconic Saree Weaving Clusters': '8 புகழ்பெற்ற புடவை நெசவு மையங்கள்',
+      'Click any cluster on the map or select a region below to meet master weavers preserving ancient looms.': 'பழமையான தறிகளைப் பாதுகாக்கும் நெசவாளர்களைச் சந்திக்க வரைபடத்தில் உள்ள பகுதியைத் தேர்ந்தெடுக்கவும்.',
+      'Varanasi (Banarasi)': 'வாரணாசி (பனாரசி)',
+      'Kanchipuram (Kanjivaram)': 'காஞ்சிபுரம் (காஞ்சிவரம்)',
+      'Paithan (Paithani)': 'பைத்தான் (பைத்தானி)',
+      'Chanderi (Cotton Silk)': 'சந்தேரி (பருத்திப் பட்டு)',
+      'Mysore (Gold Crepe)': 'மைசூர் (தங்க கிரேப்)',
+      'Patan (Patola Ikat)': 'பட்டான் (படோலா இக்காட்)',
+      'Bengal (Jamdani)': 'வங்காளம் (ஜாம்தானி)',
+      'Pochampally (Ikat)': 'போச்சம்பள்ளி (இக்காட்)',
+      'Varanasi, Uttar Pradesh': 'வாரணாசி, உத்தரப் பிரதேசம்',
+      'Kadwa Brocades & Gold Zari': 'கட்வா ப்ரோகேட் & தங்க ஜரிகை',
+      'In the narrow alleys of Madanpura, master weaver Ustad Rahimuddin continues the ancient Kadwa technique where each motif is individually hand-embroidered into the silk warp without any loose threads on the reverse.': 'மதன்புராவின் நெசவாளர் உஸ்தாத் ரஹீமுதீன், ஒவ்வொரு வடிவத்தையும் தனித்தனியாகக் கையால் நெய்யும் பழமையான கட்வா நுட்பத்தைத் தொடர்கிறார்.',
+      'Ustad Rahimuddin': 'உஸ்தாத் ரஹீமுதீன்',
+      'National Award Master Weaver · Varanasi': 'தேசிய விருது பெற்ற நெசவாளர் · வாரணாசி',
+      'Kanchipuram, Tamil Nadu': 'காஞ்சிபுரம், தமிழ்நாடு',
+      'Three-Shuttle Korvai Weaving': 'மூன்று-ஷட்டில் கோர்வை நெசவு',
+      'Woven with three separate shuttles, the body and heavy temple borders are crafted independently and interlocked with interlocking stitches so strong the border outlives the silk itself.': 'மூன்று தனி ஷட்டில்களால் உடல் மற்றும் கனமான கோயில் கரைகள் இணைத்து உறுதியாக நெய்யப்படுகின்றன.',
+      'S. Narayanan & Sons': 'எஸ். நாராயணன் & சன்ஸ்',
+      '5th Generation Loom Guild · Kanchipuram': '5-ஆம் தலைமுறை நெசவாளர் · காஞ்சிபுரம்',
+      'Craftsmanship Journey': 'கைவினைப் பயணம்',
+      'The Hands Behind the Weave: Production Timeline': 'நெசவுக்குப் பின்னாலுள்ள கரங்கள்: தயாரிப்புப் படிகள்',
+      'Silk Selection': 'பட்டுத் தேர்வு',
+      'Pure Grade-A Mulberry silk cocoons hand-picked from sericulture cooperatives.': 'கூட்டுறவு மையங்களிலிருந்து தேர்ந்தெடுக்கப்பட்ட உயர்தர மல்பெரிப் பட்டு.',
+      'Organic Dyeing': 'இயற்கைச் சாயம்',
+      'Yarn soaked in natural crimson, indigo, and marigold extracts for lasting radiance.': 'நீண்ட நாள் பளபளப்பிற்காக இயற்கைச் சாயங்களில் நூல் தோய்க்கப்படுகிறது.',
+      'Warping & Tensioning': 'பாவு தயாரிப்பு',
+      '5,400 silk threads manually spooled and aligned across traditional loom frames.': '5,400 பட்டு நூல்கள் கைகளால் தறிச் சட்டத்தில் சீராக அமைக்கப்படுகின்றன.',
+      'Jacquard Hand Weaving': 'ஜக்காடு கைநெசவு',
+      'Master weavers interlock body and border over 14 to 45 days of continuous work.': '14 முதல் 45 நாட்கள் வரை தொடர்ந்து நெசவாளர்கள் நெய்கின்றனர்.',
+      'Zari Crafting': 'ஜரிகை வேலைப்பாடு',
+      'Real silver thread electroplated in 24k gold woven into sacred temple motifs.': '24 காரட் தங்கம் பூசப்பட்ட தூய வெள்ளி ஜரிகை கோயில் வடிவங்களில் நெய்யப்படுகிறது.',
+      'Silk Mark Audit': 'பட்டு முத்திரை சோதனை',
+      'Purity testing & serial hologram tagging by the Silk Mark Organisation of India.': 'இந்தியப் பட்டு முத்திரை அமைப்பால் தூய்மை பரிசோதிக்கப்பட்டு ஹாலோகிராம் ஒட்டப்படுகிறது.',
+      'Your Saree Delivered': 'உங்கள் புடவை விநியோகம்',
+      'Packaged in a climate-controlled mulberry silk preservation box with artisan certificate.': 'நெசவாளர் சான்றிதழுடன் சிறப்புப் பாதுகாப்புப் பெட்டியில் அனுப்பப்படுகிறது.',
+
+      // Why WeaveVerse
+      'Direct-from-Loom': 'தறியிலிருந்து நேரடியாக',
+      'Fair pricing with 70% of proceeds going directly to weaver cooperatives without middleman markups.': 'இடைத்தரகர்கள் இன்றி 70% வருமானம் நேரடியாக நெசவாளர் கூட்டுறவுகளுக்குச் செல்கிறது.',
+      'Silk Mark Certified': 'பட்டு முத்திரை சான்று',
+      '100% pure mulberry silk and real silver zari tested and stamped with official Silk Mark certification.': '100% தூய மல்பெரி பட்டு மற்றும் வெள்ளி ஜரிகை அதிகாரப்பூர்வ சான்றுடன்.',
+      'Heritage Traceability': 'பாரம்பரியக் கண்காணிப்பு',
+      'Scan your saree’s unique QR code to view its weaver signature, loom location, and crafting timeline.': 'புடவையின் QR குறியீட்டை ஸ்கேன் செய்து நெசவாளர் விவரங்களை அறியலாம்.',
+      'Custom Blouse Tailoring': 'பிரத்யேக ரவிக்கை தையல்',
+      'Complementary unstitched matching blouse fabric or custom designer stitching available at checkout.': 'பொருந்தும் ரவிக்கைத் துணி அல்லது தனிப்பயன் தையல் வசதி உள்ளது.',
+
+      // Reviews
       'Patron Voices': 'வாடிக்கையாளர் கருத்துக்கள்',
       'Loved by Connoisseurs': 'பட்டுப் பிரியர்களின் விருப்பம்',
+      '"The weight of the pure mulberry silk and the gleam of the temple zari took my breath away on my wedding day."': '"எனது திருமண நாளில் தூய மல்பெரிப் பட்டின் கம்பீரமும் ஜரிகையின் பளபளப்பும் அனைவரையும் கவர்ந்தன."',
+      '"Finding authentic handloom Banarasi brocades directly linked to master weavers gives complete peace of mind."': '"நெசவாளர்களிடமிருந்து நேரடியாக உண்மையான பனாரசிப் புடவைகள் கிடைப்பது மிகுந்த மனநிறைவைத் தருகிறது."',
+      '"The Chanderi saree drapes like a dream — light as air yet so regal for summer celebrations."': '"சந்தேரிப் புடவை மிகவும் இலகுவாகவும் கோடை விழாக்களுக்கு அரச கம்பீரத்துடனும் உள்ளது."',
+      'Sanjana V.': 'சஞ்சனா வி.',
+      'Hyderabad · Married Dec 2025': 'ஹைதராபாத் · டிசம்பர் 2025',
+      'Divya S.': 'திவ்யா எஸ்.',
+      'Mumbai · Textile Collector': 'மும்பை · துணிச் சேகரிப்பாளர்',
+      'Ritu M.': 'ரிது எம்.',
+      'New Delhi · Fashion Stylist': 'புது தில்லி · ஆடை வடிவமைப்பாளர்',
+
+      // Newsletter & Footer
+      'Join the Heritage Guild': 'பாரம்பரியக் குழுவில் இணையுங்கள்',
       'Receive Private Weave Drops': 'புதிய நெசவு வெளியீடுகளைப் பெறுங்கள்',
+      'Subscribe to receive invitations to private artisan trunk shows, rare weave releases, and handloom care guides.': 'சிறப்பு நெசவு வெளியீடுகள் மற்றும் பராமரிப்பு வழிகாட்டிகளைப் பெறப் பதிவு செய்யுங்கள்.',
       'Join Guild': 'இணையுங்கள்',
+      'Preserving centuries of Indian handloom heritage through direct artisan partnerships and sustainable luxury design.': 'நெசவாளர்களுடனான நேரடிக் கூட்டாண்மை மூலம் இந்தியக் கைத்தறிப் பாரம்பரியத்தைப் பாதுகாக்கிறோம்.',
+      'Heritage Weaves': 'பாரம்பரிய நெசவுகள்',
+      'Kanchipuram Silks': 'காஞ்சிபுரம் பட்டுப் புடவைகள்',
+      'Banarasi Brocades': 'பனாரசி ப்ரோகேட்கள்',
+      'Chanderi Cottons': 'சந்தேரி பருத்திப் புடவைகள்',
+      'Mysore Organza': 'மைசூர் ஆர்கன்சா',
+      'Experience': 'அனுபவம்',
+      'Artisan Stories': 'நெசவாளர் கதைகள்',
+      'Silk Mark Verification': 'பட்டு முத்திரை சரிபார்ப்பு',
+      'Bridal Concierge': 'திருமண ஆலோசனை',
+      'Artisan Portal': 'நெசவாளர் தளம்',
+      'Customer Care': 'வாடிக்கையாளர் சேவை',
+      'Shipping & Returns': 'விநியோகம் & திருப்பி அனுப்புதல்',
+      'Custom Blouse Stitching': 'பிரத்யேக ரவிக்கை தையல்',
+      'Handloom Care Guide': 'கைத்தறி பராமரிப்பு வழிகாட்டி',
+      'Contact Heritage Desk': 'பாரம்பரிய உதவி மையத்தைத் தொடர்பு கொள்க',
+      '© 2026 WeaveVerse. All rights reserved. Handcrafted in India.': '© 2026 WeaveVerse. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை. இந்தியாவில் கைவினையாகத் தயாரிக்கப்பட்டது.',
+      'Privacy Policy': 'தனியுரிமைக் கொள்கை',
+      'Terms of Heritage Service': 'சேவை விதிமுறைகள்',
+
       // Contact Page
       'Heritage Desk & Concierge': 'பாரம்பரிய உதவி மையம்',
-      'We Are Here to Guide Your Drape': 'உங்கள் புடவைத் தேர்வில் நாங்கள் துணை',
+      'We Are Here to Guide': 'உங்கள் புடவைத் தேர்வில்',
+      'Your Drape': 'நாங்கள் துணை',
+      'Whether you are curating a bridal trousseau, verifying a Silk Mark certificate, requesting custom blouse tailoring, or checking on an order, our specialists respond with personal care.': 'திருமணப் புடவைத் தேர்வு, பட்டு முத்திரை சரிபார்ப்பு, ரவிக்கை தையல் அல்லது ஆர்டர் விவரங்களுக்கு எங்கள் குழுவினர் தனிப்பட்ட கவனத்துடன் பதிலளிப்பார்கள்.',
       'Flagship Atelier': 'தலைமை நிலையம்',
+      'Hyderabad Showroom': 'ஹைதராபாத் காட்சியகம்',
       'Direct Assistance': 'நேரடி உதவி',
       'Email & Concierge Line': 'மின்னஞ்சல் & உதவி எண்',
+      'Typical reply within 24 business hours (Mon–Sat, 10:00 AM – 7:00 PM IST).': 'வழக்கமாக 24 மணி நேரத்திற்குள் பதில் (திங்கள்–சனி, காலை 10 – மாலை 7).',
       'Weaving Cluster Liaisons': 'நெசவு மையத் தொடர்புகள்',
       'Kanchipuram & Varanasi': 'காஞ்சிபுரம் & வாரணாசி',
+      'Kanchipuram Guild': 'காஞ்சிபுரம் சங்கம்',
+      'Varanasi Loom House': 'வாரணாசி தறி இல்லம்',
+      'Silk Mark Assurance': 'பட்டு முத்திரை உத்தரவாதம்',
+      'Every inquiry regarding authenticity, zari composition, or artisan traceability is answered directly with your saree’s loom dossier.': 'தூய்மை, ஜரிகை தரம் மற்றும் நெசவாளர் விவரங்கள் குறித்த அனைத்துக் கேள்விகளுக்கும் நேரடியாகப் பதில் அளிக்கப்படும்.',
       'Send a Message': 'செய்தி அனுப்பவும்',
       'Write to the Heritage Desk': 'எங்களுக்கு எழுதுங்கள்',
+      'Share a few details below and our concierge team will get back to you promptly.': 'கீழே சில விவரங்களைப் பகிர்ந்தால் எங்கள் குழுவினர் விரைவில் தொடர்பு கொள்வார்கள்.',
+      'Full Name *': 'முழுப் பெயர் *',
+      'Email Address *': 'மின்னஞ்சல் முகவரி *',
+      'Phone / WhatsApp': 'தொலைபேசி / வாட்ஸ்அப்',
+      'Inquiry Topic *': 'விசாரணைத் தலைப்பு *',
+      'Bridal Concierge & Trousseau': 'திருமண ஆலோசனை & தொகுப்பு',
+      'Silk Mark & Authenticity': 'பட்டு முத்திரை & உண்மைத்தன்மை',
+      'Order Status & Shipping': 'ஆர்டர் நிலை & விநியோகம்',
+      'Private Trunk Show / Bulk': 'தனிப்பட்ட கண்காட்சி / மொத்த ஆர்டர்',
+      'General Inquiry': 'பொது விசாரணை',
+      'Order ID (Optional)': 'ஆர்டர் எண் (விருப்பம்)',
+      'Your Message *': 'உங்கள் செய்தி *',
       'Send Inquiry →': 'விசாரணை அனுப்பவும் →',
+      'Your details are kept private and used only to respond to your inquiry.': 'உங்கள் விவரங்கள் பாதுகாப்பாக வைக்கப்பட்டு உங்கள் கேள்விக்குப் பதிலளிக்க மட்டுமே பயன்படுத்தப்படும்.',
+      'Message Received': 'செய்தி பெறப்பட்டது',
+      'Thank You for Reaching Out': 'தொடர்பு கொண்டதற்கு நன்றி',
+      'Send Another Message': 'மற்றொரு செய்தி அனுப்பவும்',
+      'Explore Sarees': 'புடவைகளைக் காண்க',
       'Quick Answers': 'விரைவான பதில்கள்',
       'Frequently Asked Questions': 'அடிக்கடி கேட்கப்படும் கேள்விகள்',
-      // Drawers & Footer
+      'How long does custom blouse tailoring take?': 'பிரத்யேக ரவிக்கை தையலுக்கு எவ்வளவு நாட்கள் ஆகும்?',
+      'How do I verify my saree’s Silk Mark certification?': 'பட்டு முத்திரைச் சான்றிதழை எப்படி சரிபார்ப்பது?',
+      'Do you offer video consultations for bridal sarees?': 'திருமணப் புடவைகளுக்கு வீடியோ ஆலோசனை உள்ளதா?',
+      'What is your shipping and return policy?': 'விநியோகம் மற்றும் திருப்பி அனுப்பும் கொள்கை என்ன?',
+
+      // Drawers & Modals
       'Saved Wishlist': 'சேமித்த விருப்பங்கள்',
       'Your Shopping Bag': 'உங்கள் ஷாப்பிங் பை',
-      'Proceed to Checkout': 'கட்டணம் செலுத்தச் செல்லவும்',
       'Subtotal': 'மொத்தத் தொகை',
-      'Heritage Weaves': 'பாரம்பரிய நெசவுகள்',
-      'Experience': 'அனுபவம்',
-      'Customer Care': 'வாடிக்கையாளர் சேவை'
+      'Proceed to Checkout': 'கட்டணம் செலுத்தச் செல்லவும்',
+      'Add to Cart': 'பையில் சேர்க்க',
+      'Buy Now': 'இப்போதே வாங்க',
+      'Quantity': 'எண்ணிக்கை',
+      'Matching Blouse Included': 'பொருந்தும் ரவிக்கை அடங்கும்',
+      'Customize 3D': '3D வடிவமைப்பு',
+      'Fabric Details & Care': 'துணி விவரம் & பராமரிப்பு',
+      'Compare Fabrics': 'துணிகளை ஒப்பிடுக',
+      'The Story Behind the Saree': 'புடவையின் பின்னணிக் கதை',
+      'Meet the Master Artisan': 'தலைமை நெசவாளரைச் சந்திக்க'
     };
 
-    const reverseMap = {};
-    Object.keys(textMap).forEach((en) => {
-      reverseMap[textMap[en]] = en;
-    });
+    const placeholderMap = {
+      'Enter your email address...': 'உங்கள் மின்னஞ்சல் முகவரியை உள்ளிடவும்...',
+      'Enter Your Full Name': 'உங்கள் முழுப் பெயரை உள்ளிடவும்',
+      'Enter Your Email Address': 'உங்கள் மின்னஞ்சல் முகவரியை உள்ளிடவும்',
+      'Enter Your Phone Number': 'உங்கள் தொலைபேசி எண்ணை உள்ளிடவும்',
+      'e.g. #WV-2026-9842': 'உதாரணம்: #WV-2026-9842',
+      'Tell us about the weave, occasion, or question you have...': 'புடவை, விழா அல்லது உங்கள் கேள்வியை எழுதுங்கள்...',
+      'Search Kanjivaram, Banarasi, Silk...': 'காஞ்சிவரம், பனாரசி, பட்டு எனத் தேடுங்கள்...'
+    };
 
-    const selectors = [
-      '.nav-links a',
-      '.mobile-drawer-content a.mobile-link',
-      '.eyebrow',
-      '.hero-title',
-      '.hero-sub',
-      '.hero-ctas a',
-      '.section-title',
-      '.bridal-title',
-      '.bridal-info button',
-      '.occ-label',
-      '.nl-form button',
-      '.newsletter h2',
-      '.contact-title',
-      '.contact-card h3',
-      '.contact-label',
-      '.contact-form-heading',
-      '.contact-submit-btn',
-      '.wishlist-header h3',
-      '.cart-header h3',
-      '#cart-checkout-btn',
-      '.cart-subtotal > span:first-child',
-      'footer h5'
-    ].join(',');
+    const origTextMap = new WeakMap();
+    const origPlaceholderMap = new WeakMap();
+    const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'SVG', 'PATH', 'CIRCLE', 'ELLIPSE', 'RECT', 'LINE', 'TEXT', 'NOSCRIPT', 'CANVAS']);
 
-    function translateNode(el, lang) {
-      // Preserve any child 3D SVG icons by updating only direct text nodes
-      const textNodes = Array.from(el.childNodes).filter(
-        (n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim().length > 0
-      );
-      if (textNodes.length === 1) {
-        const current = textNodes[0].textContent.trim();
-        if (lang === 'ta' && textMap[current]) {
-          if (!el.dataset.origEn) el.dataset.origEn = current;
-          textNodes[0].textContent = textMap[current];
-        } else if (lang === 'en' && el.dataset.origEn) {
-          textNodes[0].textContent = el.dataset.origEn;
-        } else if (lang === 'en' && reverseMap[current]) {
-          textNodes[0].textContent = reverseMap[current];
-        }
-        return;
-      }
-
-      const full = (el.textContent || '').replace(/\s+/g, ' ').trim();
-      if (lang === 'ta' && textMap[full]) {
-        if (!el.dataset.origHtml) el.dataset.origHtml = el.innerHTML;
-        el.textContent = textMap[full];
-      } else if (lang === 'en' && el.dataset.origHtml) {
-        el.innerHTML = el.dataset.origHtml;
-      }
+    function shouldSkipElement(el) {
+      if (!el) return true;
+      if (SKIP_TAGS.has(el.tagName)) return true;
+      if (el.closest('.brand, .footer-brand, .lang-btn, svg, script, style')) return true;
+      return false;
     }
 
     function applyLanguage(lang) {
@@ -2946,7 +3114,45 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.classList.toggle('active', btn.dataset.lang === target);
       });
 
-      document.querySelectorAll(selectors).forEach((el) => translateNode(el, target));
+      // Translate every matching text node across the entire page
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const parent = node.parentElement;
+          if (!parent || shouldSkipElement(parent)) return NodeFilter.FILTER_REJECT;
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+
+      let node;
+      while ((node = walker.nextNode())) {
+        if (!origTextMap.has(node)) {
+          origTextMap.set(node, node.nodeValue);
+        }
+        const orig = origTextMap.get(node);
+        const lead = (orig.match(/^\s*/) || [''])[0];
+        const trail = (orig.match(/\s*$/) || [''])[0];
+        const key = orig.replace(/\s+/g, ' ').trim();
+
+        if (target === 'ta' && textMap[key]) {
+          node.nodeValue = lead + textMap[key] + trail;
+        } else if (target === 'en') {
+          node.nodeValue = orig;
+        }
+      }
+
+      // Translate input / textarea placeholders
+      document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach((el) => {
+        if (!origPlaceholderMap.has(el)) {
+          origPlaceholderMap.set(el, el.getAttribute('placeholder') || '');
+        }
+        const orig = origPlaceholderMap.get(el);
+        if (target === 'ta' && placeholderMap[orig]) {
+          el.setAttribute('placeholder', placeholderMap[orig]);
+        } else if (target === 'en') {
+          el.setAttribute('placeholder', orig);
+        }
+      });
     }
 
     const langToggle = document.getElementById('nav-lang-toggle');
@@ -2976,7 +3182,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const lang = btn.dataset.lang || 'en';
         applyLanguage(lang);
         closeLangMenu();
-        showToast(lang === 'ta' ? 'மொழி தமிழுக்கு மாற்றப்பட்டது' : 'Language switched to English');
+        showToast(lang === 'ta' ? 'முழு இணையதளமும் தமிழுக்கு மாற்றப்பட்டது' : 'Website switched to English');
       });
     });
 
