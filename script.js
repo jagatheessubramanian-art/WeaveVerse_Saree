@@ -59,6 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Mandatory authentication gate: protected pages stay behind loader until signed in
   const isLoginPage = /(^|\/)login\.html(\?|#|$)/i.test(window.location.pathname) || document.body.classList.contains('login-body');
   let authAllowed = isLoginPage;
+  let deferLoginRedirect = false;
   let loaderDone = false;
   function tryHideLoader() {
     if (loader && loaderDone && authAllowed) {
@@ -2259,6 +2260,7 @@ document.addEventListener('DOMContentLoaded', () => {
     saveCurrentUser();
 
     if (isLoginPage) {
+      if (deferLoginRedirect) return;
       window.location.replace(currentUser.role === 'admin' ? 'admin.html' : 'index.html');
       return;
     }
@@ -2484,29 +2486,40 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function finishGoogleLoginSuccess(user) {
+      deferLoginRedirect = true;
       const target = user.role === 'admin' ? 'admin.html' : 'index.html';
+      // Show the 3D Google animation ONLY after Google login succeeds:
+      // Stage 1: orbiting Google 3D loader -> Stage 2: emerald checkmark celebration -> redirect
       showGoogleAuthOverlay(
-        'success',
+        'loading',
         `Welcome, ${user.name}!`,
-        'Signed in securely with Google. Entering WeaveVerse…'
+        'Preparing your WeaveVerse experience…'
       );
-      showToast(`Welcome, ${user.name}!`);
+      setTimeout(() => {
+        showGoogleAuthOverlay(
+          'success',
+          `Welcome, ${user.name}!`,
+          'Signed in securely with Google.'
+        );
+        showToast(`Welcome, ${user.name}!`);
+      }, 1150);
       setTimeout(() => {
         window.location.href = target;
-      }, 1500);
+      }, 2700);
     }
 
     // Handle returning Google redirect sign-in (fallback when popup is blocked)
     getRedirectResult(auth)
       .then(async (cred) => {
         if (cred && cred.user) {
-          showGoogleAuthOverlay('loading', 'Connecting with Google', 'Completing your sign-in…');
+          deferLoginRedirect = true;
           currentUser = await syncUserProfile(cred.user);
           saveCurrentUser();
           finishGoogleLoginSuccess(currentUser);
         }
       })
       .catch((err) => {
+        deferLoginRedirect = false;
         hideGoogleAuthOverlay();
         console.warn('Google redirect sign-in failed:', err.code || err.message);
         if (err && err.code) {
@@ -2520,22 +2533,22 @@ document.addEventListener('DOMContentLoaded', () => {
       pageGoogleBtn.addEventListener('click', async () => {
         const origHtml = pageGoogleBtn.innerHTML;
         pageGoogleBtn.disabled = true;
-        showGoogleAuthOverlay('loading', 'Connecting with Google', 'Complete verification in the Google window…');
+        deferLoginRedirect = true;
         try {
           const cred = await signInWithPopup(auth, googleProvider);
           currentUser = await syncUserProfile(cred.user);
           saveCurrentUser();
           finishGoogleLoginSuccess(currentUser);
         } catch (err) {
+          deferLoginRedirect = false;
           const code = err?.code || '';
           console.warn('Google sign-in failed:', code, err?.message);
           if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
-            showGoogleAuthOverlay('loading', 'Redirecting to Google', 'Opening secure Google Sign-In…');
+            showToast('Popup blocked — redirecting to Google Sign-In...');
             try {
               await signInWithRedirect(auth, googleProvider);
               return;
             } catch (redirectErr) {
-              hideGoogleAuthOverlay();
               console.warn('Google redirect fallback failed:', redirectErr?.code || redirectErr?.message);
               showToast(`Google sign-in failed (${redirectErr?.code || 'redirect-error'}).`);
             }
