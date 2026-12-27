@@ -2816,6 +2816,157 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   initMobilePillNav();
 
+  /* ==================== 28. TAMIL / ENGLISH LANGUAGE SWITCHER ==================== */
+  function initLanguageSwitcher() {
+    const STORAGE_KEY = 'weaveverse_lang';
+    const textMap = {
+      // Navigation & Mobile Drawer
+      'Collections': 'தொகுப்புகள்',
+      'Sarees': 'புடவைகள்',
+      'Bridal 3D': 'திருமண 3D',
+      'Occasion': 'விழாக்கள்',
+      'Reviews': 'மதிப்புரைகள்',
+      'Contact': 'தொடர்பு',
+      'Admin': 'நிர்வாகம்',
+      'Admin Dashboard': 'நிர்வாகப் பலகை',
+      // Index Hero
+      'Royal Heritage Collection 2026': 'அரச பாரம்பரியத் தொகுப்பு 2026',
+      'Woven by Time, Draped in Majesty': 'காலத்தால் நெய்யப்பட்டது, கம்பீரமாய் அணிவோம்',
+      'Pure mulberry silks, real silver zari, and handloomed masterworks directly from India’s sacred weaving clusters.': 'இந்தியாவின் புகழ்பெற்ற நெசவு மையங்களிலிருந்து நேரடியாக வரும் தூய மல்பெரி பட்டு மற்றும் வெள்ளி ஜரிகை கைத்தறி புடவைகள்.',
+      'Explore Collection': 'தொகுப்பைக் காண்க',
+      'Meet Our Artisans': 'நெசவாளர்களைச் சந்திக்க',
+      // Sections
+      'Curated Collections': 'தேர்ந்தெடுக்கப்பட்ட தொகுப்புகள்',
+      'This Season’s Weave': 'இந்தப் பருவ நெசவு',
+      'Shop by Heritage Cluster': 'பாரம்பரிய நெசவுப் பகுதிகள்',
+      'Handcrafted Treasures': 'கைவினைப் பொக்கிஷங்கள்',
+      'Trending Sarees': 'பிரபலமான புடவைகள்',
+      'Royal Wedding Gallery': 'அரச திருமணக் காட்சியகம்',
+      'For Your Most Beautiful Beginning': 'உங்கள் அழகான தொடக்கத்திற்கு',
+      'Explore Bridal Collection →': 'திருமணத் தொகுப்பைக் காண்க →',
+      'Drape for the Moment': 'தருணத்திற்கேற்ற புடவை',
+      'Shop by Occasion': 'விழாவிற்கேற்ப வாங்குங்கள்',
+      'Bridal & Weddings': 'திருமணப் புடவைகள்',
+      'Diwali & Festivities': 'தீபாவளி & பண்டிகைகள்',
+      'Evening Galas': 'மாலை விழாக்கள்',
+      'Day Celebrations': 'பகல் கொண்டாட்டங்கள்',
+      'Find Your Perfect Drape': 'உங்களுக்குப் பொருத்தமான புடவை',
+      'Patron Voices': 'வாடிக்கையாளர் கருத்துக்கள்',
+      'Loved by Connoisseurs': 'பட்டுப் பிரியர்களின் விருப்பம்',
+      'Receive Private Weave Drops': 'புதிய நெசவு வெளியீடுகளைப் பெறுங்கள்',
+      'Join Guild': 'இணையுங்கள்',
+      // Contact Page
+      'Heritage Desk & Concierge': 'பாரம்பரிய உதவி மையம்',
+      'We Are Here to Guide Your Drape': 'உங்கள் புடவைத் தேர்வில் நாங்கள் துணை',
+      'Flagship Atelier': 'தலைமை நிலையம்',
+      'Direct Assistance': 'நேரடி உதவி',
+      'Email & Concierge Line': 'மின்னஞ்சல் & உதவி எண்',
+      'Weaving Cluster Liaisons': 'நெசவு மையத் தொடர்புகள்',
+      'Kanchipuram & Varanasi': 'காஞ்சிபுரம் & வாரணாசி',
+      'Send a Message': 'செய்தி அனுப்பவும்',
+      'Write to the Heritage Desk': 'எங்களுக்கு எழுதுங்கள்',
+      'Send Inquiry →': 'விசாரணை அனுப்பவும் →',
+      'Quick Answers': 'விரைவான பதில்கள்',
+      'Frequently Asked Questions': 'அடிக்கடி கேட்கப்படும் கேள்விகள்',
+      // Drawers & Footer
+      'Saved Wishlist': 'சேமித்த விருப்பங்கள்',
+      'Your Shopping Bag': 'உங்கள் ஷாப்பிங் பை',
+      'Proceed to Checkout': 'கட்டணம் செலுத்தச் செல்லவும்',
+      'Subtotal': 'மொத்தத் தொகை',
+      'Heritage Weaves': 'பாரம்பரிய நெசவுகள்',
+      'Experience': 'அனுபவம்',
+      'Customer Care': 'வாடிக்கையாளர் சேவை'
+    };
+
+    const reverseMap = {};
+    Object.keys(textMap).forEach((en) => {
+      reverseMap[textMap[en]] = en;
+    });
+
+    const selectors = [
+      '.nav-links a',
+      '.mobile-drawer-content a.mobile-link',
+      '.eyebrow',
+      '.hero-title',
+      '.hero-sub',
+      '.hero-ctas a',
+      '.section-title',
+      '.bridal-title',
+      '.bridal-info button',
+      '.occ-label',
+      '.nl-form button',
+      '.newsletter h2',
+      '.contact-title',
+      '.contact-card h3',
+      '.contact-label',
+      '.contact-form-heading',
+      '.contact-submit-btn',
+      '.wishlist-header h3',
+      '.cart-header h3',
+      '#cart-checkout-btn',
+      '.cart-subtotal > span:first-child',
+      'footer h5'
+    ].join(',');
+
+    function translateNode(el, lang) {
+      // Preserve any child 3D SVG icons by updating only direct text nodes
+      const textNodes = Array.from(el.childNodes).filter(
+        (n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim().length > 0
+      );
+      if (textNodes.length === 1) {
+        const current = textNodes[0].textContent.trim();
+        if (lang === 'ta' && textMap[current]) {
+          if (!el.dataset.origEn) el.dataset.origEn = current;
+          textNodes[0].textContent = textMap[current];
+        } else if (lang === 'en' && el.dataset.origEn) {
+          textNodes[0].textContent = el.dataset.origEn;
+        } else if (lang === 'en' && reverseMap[current]) {
+          textNodes[0].textContent = reverseMap[current];
+        }
+        return;
+      }
+
+      const full = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (lang === 'ta' && textMap[full]) {
+        if (!el.dataset.origHtml) el.dataset.origHtml = el.innerHTML;
+        el.textContent = textMap[full];
+      } else if (lang === 'en' && el.dataset.origHtml) {
+        el.innerHTML = el.dataset.origHtml;
+      }
+    }
+
+    function applyLanguage(lang) {
+      const target = lang === 'ta' ? 'ta' : 'en';
+      document.documentElement.setAttribute('lang', target);
+      try {
+        localStorage.setItem(STORAGE_KEY, target);
+      } catch (_) {}
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.lang === target);
+      });
+
+      document.querySelectorAll(selectors).forEach((el) => translateNode(el, target));
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lang = btn.dataset.lang || 'en';
+        applyLanguage(lang);
+        showToast(lang === 'ta' ? 'மொழி தமிழுக்கு மாற்றப்பட்டது' : 'Language switched to English');
+      });
+    });
+
+    let saved = 'en';
+    try {
+      saved = localStorage.getItem(STORAGE_KEY) || 'en';
+    } catch (_) {}
+    if (saved === 'ta') {
+      applyLanguage('ta');
+    }
+  }
+  initLanguageSwitcher();
+
   initQuickView3D();
 
 });
