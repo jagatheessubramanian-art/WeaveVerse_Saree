@@ -2562,16 +2562,50 @@ document.addEventListener('DOMContentLoaded', () => {
       gaOverlay.setAttribute('aria-hidden', 'true');
     }
 
+    let finishGoogleStarted = false;
+    let redirectTimer = null;
+
+    // Reset overlay if browser restores login.html from bfcache (mobile/laptop Back button)
+    window.addEventListener('pageshow', () => {
+      finishGoogleStarted = false;
+      deferLoginRedirect = false;
+      if (redirectTimer) {
+        clearTimeout(redirectTimer);
+        redirectTimer = null;
+      }
+      hideGoogleAuthOverlay();
+      const gBtn = id('page-google-signin-btn');
+      if (gBtn) gBtn.disabled = false;
+    });
+
+    function navigateAfterGoogle(target) {
+      if (redirectTimer) {
+        clearTimeout(redirectTimer);
+        redirectTimer = null;
+      }
+      window.location.replace(target);
+    }
+
     function finishGoogleLoginSuccess(user) {
+      if (finishGoogleStarted) return;
+      finishGoogleStarted = true;
       deferLoginRedirect = true;
       const target = user.role === 'admin' ? 'admin.html' : 'index.html';
-      // Show the 3D Google animation ONLY after Google login succeeds:
-      // Stage 1: orbiting Google 3D loader -> Stage 2: emerald checkmark celebration -> redirect
+
+      // Allow tapping/clicking the overlay to enter immediately
+      if (gaOverlay) {
+        gaOverlay.style.cursor = 'pointer';
+        gaOverlay.onclick = () => navigateAfterGoogle(target);
+      }
+
+      // Stage 1: orbiting Google 3D loader (650ms)
       showGoogleAuthOverlay(
         'loading',
         `Welcome, ${user.name}!`,
         'Preparing your WeaveVerse experience…'
       );
+
+      // Stage 2: emerald checkmark celebration (950ms)
       setTimeout(() => {
         showGoogleAuthOverlay(
           'success',
@@ -2579,10 +2613,12 @@ document.addEventListener('DOMContentLoaded', () => {
           'Signed in securely with Google.'
         );
         showToast(`Welcome, ${user.name}!`);
-      }, 1150);
-      setTimeout(() => {
-        window.location.href = target;
-      }, 2700);
+      }, 650);
+
+      // Guaranteed redirect using replace() so it never gets stuck on login.html
+      redirectTimer = setTimeout(() => {
+        navigateAfterGoogle(target);
+      }, 1600);
     }
 
     // Handle returning Google redirect sign-in (fallback when popup is blocked)
