@@ -123,6 +123,57 @@
   </div>
 </div>
 
+<!-- ===================== GOOGLE SIGN-IN 3D ANIMATION OVERLAY ===================== -->
+<div id="google-auth-overlay" class="google-auth-overlay" role="status" aria-live="polite" aria-hidden="true">
+  <div class="ga-backdrop"></div>
+  <div class="ga-ribbon ga-ribbon-1" aria-hidden="true"></div>
+  <div class="ga-ribbon ga-ribbon-2" aria-hidden="true"></div>
+
+  <div class="ga-stage">
+    <!-- Loading / Authenticating State -->
+    <div class="ga-loader-scene">
+      <div class="ga-tile">
+        <div class="ga-center-ring">
+          <svg class="ga-google-logo" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          </svg>
+        </div>
+
+        <div class="ga-orbit-track" aria-hidden="true">
+          <span class="ga-orb ga-orb-blue"></span>
+          <span class="ga-orb ga-orb-red"></span>
+          <span class="ga-orb ga-orb-yellow"></span>
+          <span class="ga-orb ga-orb-green"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success State -->
+    <div class="ga-success-scene" aria-hidden="true">
+      <div class="ga-confetti-burst">
+        <span class="ga-dot d1"></span><span class="ga-dot d2"></span>
+        <span class="ga-dot d3"></span><span class="ga-dot d4"></span>
+        <span class="ga-dot d5"></span><span class="ga-dot d6"></span>
+        <span class="ga-dot d7"></span><span class="ga-dot d8"></span>
+        <span class="ga-dot d9"></span><span class="ga-dot d10"></span>
+        <span class="ga-dot d11"></span><span class="ga-dot d12"></span>
+      </div>
+      <div class="ga-success-pulse"></div>
+      <div class="ga-success-circle">
+        <svg class="ga-check-svg" viewBox="0 0 64 64" fill="none">
+          <path class="ga-check-path" d="M18 33.5L28 43.5L46.5 22" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <h2 class="ga-status-title" id="ga-status-title">Connecting with Google</h2>
+    <p class="ga-status-sub" id="ga-status-sub">Verifying your account securely…</p>
+  </div>
+</div>
+
 <div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Signed in successfully</span></div>
 
 <script type="module" src="script.js"></script>

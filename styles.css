@@ -2250,3 +2250,356 @@ footer{ background:var(--maroon-deep); color:var(--gold-light); padding:80px 0 3
     padding: 26px 20px;
   }
 }
+
+/* =========================================================
+   GOOGLE SIGN-IN 3D ANIMATION OVERLAY (Laptop & Mobile)
+   ========================================================= */
+.google-auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+  overflow: hidden;
+}
+.google-auth-overlay.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.ga-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 42%, #FFF9EE 0%, #F4E8D2 58%, #E7D6B8 100%);
+  transition: background 0.55s ease;
+}
+.google-auth-overlay.is-success .ga-backdrop {
+  background: radial-gradient(circle at 50% 42%, #FFF9EE 0%, #ECF3E8 55%, #DDE9DA 100%);
+}
+
+.ga-ribbon {
+  position: absolute;
+  width: 140vw;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, rgba(52, 168, 83, 0.08), rgba(192, 138, 46, 0.14), rgba(52, 168, 83, 0.08));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ga-ribbon-1 {
+  top: 10%;
+  left: -20vw;
+  transform: rotate(-12deg) scaleX(0.6);
+}
+.ga-ribbon-2 {
+  bottom: 12%;
+  left: -20vw;
+  transform: rotate(10deg) scaleX(0.6);
+}
+.google-auth-overlay.is-success .ga-ribbon {
+  opacity: 1;
+  transform: rotate(-8deg) scaleX(1.05);
+}
+.google-auth-overlay.is-success .ga-ribbon-2 {
+  transform: rotate(8deg) scaleX(1.05);
+}
+
+.ga-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Loading Scene: 3D Clay Tile + Orbiting Google Spheres */
+.ga-loader-scene {
+  position: relative;
+  width: 240px;
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.google-auth-overlay.is-success .ga-loader-scene {
+  opacity: 0;
+  transform: scale(0.55);
+  pointer-events: none;
+  position: absolute;
+}
+
+.ga-tile {
+  position: relative;
+  width: 214px;
+  height: 176px;
+  border-radius: 36px;
+  background: linear-gradient(145deg, #FFFFFF 0%, #F7F1E5 100%);
+  box-shadow:
+    0 28px 54px rgba(67, 11, 20, 0.14),
+    0 10px 20px rgba(67, 11, 20, 0.08),
+    inset 0 2px 6px rgba(255, 255, 255, 0.95),
+    inset 0 -8px 16px rgba(192, 138, 46, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: gaTileFloat 2.8s ease-in-out infinite;
+}
+@keyframes gaTileFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-7px) scale(1.015); }
+}
+
+.ga-center-ring {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #FFFFFF 0%, #F3ECE0 100%);
+  box-shadow:
+    0 10px 22px rgba(43, 27, 18, 0.12),
+    inset 0 2px 4px rgba(255, 255, 255, 1),
+    inset 0 -4px 8px rgba(43, 27, 18, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+.ga-google-logo {
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
+  animation: gaLogoPulse 1.9s ease-in-out infinite;
+}
+@keyframes gaLogoPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.ga-orbit-track {
+  position: absolute;
+  width: 158px;
+  height: 158px;
+  border-radius: 50%;
+  animation: gaOrbitSpin 2.4s linear infinite;
+  pointer-events: none;
+}
+@keyframes gaOrbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.ga-orb {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2), inset -4px -5px 8px rgba(0, 0, 0, 0.18), inset 4px 4px 7px rgba(255, 255, 255, 0.45);
+}
+.ga-orb::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 12px;
+  border-radius: 50%;
+  top: 50%;
+  left: -18px;
+  transform: translateY(-50%);
+  filter: blur(4px);
+  opacity: 0.45;
+  z-index: -1;
+}
+.ga-orb-blue {
+  top: -12px; left: 50%; transform: translateX(-50%);
+  background: radial-gradient(circle at 32% 30%, #7BB2FF, #4285F4 60%, #1F5AC0);
+}
+.ga-orb-blue::after { background: #4285F4; }
+.ga-orb-red {
+  top: 50%; right: -12px; transform: translateY(-50%) rotate(90deg);
+  background: radial-gradient(circle at 32% 30%, #FF8B80, #EA4335 60%, #A92318);
+}
+.ga-orb-red::after { background: #EA4335; }
+.ga-orb-yellow {
+  bottom: -12px; left: 50%; transform: translateX(-50%) rotate(180deg);
+  background: radial-gradient(circle at 32% 30%, #FFE07A, #FBBC05 60%, #C48A00);
+}
+.ga-orb-yellow::after { background: #FBBC05; }
+.ga-orb-green {
+  top: 50%; left: -12px; transform: translateY(-50%) rotate(-90deg);
+  background: radial-gradient(circle at 32% 30%, #6CE08A, #34A853 60%, #1B6E32);
+}
+.ga-orb-green::after { background: #34A853; }
+
+/* Success Scene: 3D Emerald Circle + Animated Checkmark + Confetti Burst */
+.ga-success-scene {
+  position: relative;
+  width: 220px;
+  height: 210px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.google-auth-overlay.is-success .ga-success-scene {
+  display: flex;
+}
+
+.ga-success-pulse {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 2px solid rgba(52, 168, 83, 0.45);
+  animation: gaPulseRing 1.3s ease-out infinite;
+}
+@keyframes gaPulseRing {
+  0% { transform: scale(0.85); opacity: 0.9; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+
+.ga-success-circle {
+  position: relative;
+  z-index: 2;
+  width: 138px;
+  height: 138px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 26%, #5BE082 0%, #2CB65E 56%, #1D8242 100%);
+  box-shadow:
+    0 24px 48px rgba(29, 130, 66, 0.34),
+    0 8px 18px rgba(29, 130, 66, 0.2),
+    inset 0 4px 10px rgba(255, 255, 255, 0.42),
+    inset 0 -10px 18px rgba(10, 64, 30, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: gaSuccessPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+@keyframes gaSuccessPop {
+  0% { transform: scale(0.3) rotate(-18deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.ga-check-svg {
+  width: 78px;
+  height: 78px;
+  filter: drop-shadow(0 3px 6px rgba(15, 65, 32, 0.3));
+}
+.ga-check-path {
+  stroke-dasharray: 56;
+  stroke-dashoffset: 56;
+}
+.google-auth-overlay.is-success .ga-check-path {
+  animation: gaDrawCheck 0.52s 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes gaDrawCheck {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Confetti Spheres */
+.ga-confetti-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ga-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  opacity: 0;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.14);
+}
+.google-auth-overlay.is-success .ga-dot {
+  animation: gaBurst 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes gaBurst {
+  0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(1); opacity: 0.92; }
+}
+.ga-dot.d1  { width: 12px; height: 12px; background: #C08A2E; --tx: -110px; --ty: -75px; animation-delay: 0.1s; }
+.ga-dot.d2  { width: 9px;  height: 9px;  background: #34A853; --tx: 118px;  --ty: -68px; animation-delay: 0.12s; }
+.ga-dot.d3  { width: 14px; height: 14px; background: #E4C989; --tx: -128px; --ty: 18px;  animation-delay: 0.15s; }
+.ga-dot.d4  { width: 10px; height: 10px; background: #34A853; --tx: 124px;  --ty: 34px;  animation-delay: 0.14s; }
+.ga-dot.d5  { width: 11px; height: 11px; background: #FFFFFF; --tx: -68px;  --ty: -102px; animation-delay: 0.08s; }
+.ga-dot.d6  { width: 13px; height: 13px; background: #C08A2E; --tx: 74px;   --ty: -98px; animation-delay: 0.16s; }
+.ga-dot.d7  { width: 9px;  height: 9px;  background: #FFFFFF; --tx: -86px;  --ty: 82px;  animation-delay: 0.18s; }
+.ga-dot.d8  { width: 12px; height: 12px; background: #E4C989; --tx: 94px;   --ty: 86px;  animation-delay: 0.11s; }
+.ga-dot.d9  { width: 8px;  height: 8px;  background: #34A853; --tx: -18px;  --ty: -108px; animation-delay: 0.13s; }
+.ga-dot.d10 { width: 10px; height: 10px; background: #C08A2E; --tx: 22px;   --ty: 106px; animation-delay: 0.17s; }
+.ga-dot.d11 { width: 8px;  height: 8px;  background: #E4C989; --tx: -104px; --ty: -22px; animation-delay: 0.2s; }
+.ga-dot.d12 { width: 11px; height: 11px; background: #FFFFFF; --tx: 108px;  --ty: -16px; animation-delay: 0.19s; }
+
+.ga-status-title {
+  font-family: var(--display);
+  font-size: clamp(28px, 5vw, 38px);
+  color: var(--maroon-deep);
+  margin: 18px 0 6px;
+}
+.ga-status-sub {
+  font-family: var(--body);
+  font-size: 14.5px;
+  color: var(--brown-soft);
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 640px) {
+  .ga-loader-scene {
+    width: 196px;
+    height: 176px;
+  }
+  .ga-tile {
+    width: 176px;
+    height: 146px;
+    border-radius: 30px;
+  }
+  .ga-center-ring {
+    width: 76px;
+    height: 76px;
+  }
+  .ga-google-logo {
+    width: 40px;
+    height: 40px;
+  }
+  .ga-orbit-track {
+    width: 132px;
+    height: 132px;
+  }
+  .ga-orb {
+    width: 24px;
+    height: 24px;
+  }
+  .ga-success-scene {
+    width: 184px;
+    height: 176px;
+  }
+  .ga-success-circle {
+    width: 116px;
+    height: 116px;
+  }
+  .ga-check-svg {
+    width: 64px;
+    height: 64px;
+  }
+  .ga-dot {
+    --scale-m: 0.72;
+  }
+  .ga-dot.d1  { --tx: -82px; --ty: -62px; }
+  .ga-dot.d2  { --tx: 86px;  --ty: -58px; }
+  .ga-dot.d3  { --tx: -94px; --ty: 16px; }
+  .ga-dot.d4  { --tx: 92px;  --ty: 28px; }
+  .ga-dot.d5  { --tx: -52px; --ty: -82px; }
+  .ga-dot.d6  { --tx: 56px;  --ty: -80px; }
+  .ga-dot.d7  { --tx: -64px; --ty: 68px; }
+  .ga-dot.d8  { --tx: 70px;  --ty: 72px; }
+}

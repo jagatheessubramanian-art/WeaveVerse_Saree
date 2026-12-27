@@ -2459,19 +2459,55 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+    // Google 3D Authentication Animation Overlay controller (Laptop & Mobile)
+    const gaOverlay = id('google-auth-overlay');
+    const gaTitle = id('ga-status-title');
+    const gaSub = id('ga-status-sub');
+
+    function showGoogleAuthOverlay(mode, titleText, subText) {
+      if (!gaOverlay) return;
+      gaOverlay.setAttribute('aria-hidden', 'false');
+      gaOverlay.classList.add('active');
+      if (mode === 'success') {
+        gaOverlay.classList.add('is-success');
+      } else {
+        gaOverlay.classList.remove('is-success');
+      }
+      if (gaTitle && titleText) gaTitle.textContent = titleText;
+      if (gaSub && subText) gaSub.textContent = subText;
+    }
+
+    function hideGoogleAuthOverlay() {
+      if (!gaOverlay) return;
+      gaOverlay.classList.remove('active', 'is-success');
+      gaOverlay.setAttribute('aria-hidden', 'true');
+    }
+
+    function finishGoogleLoginSuccess(user) {
+      const target = user.role === 'admin' ? 'admin.html' : 'index.html';
+      showGoogleAuthOverlay(
+        'success',
+        `Welcome, ${user.name}!`,
+        'Signed in securely with Google. Entering WeaveVerse…'
+      );
+      showToast(`Welcome, ${user.name}!`);
+      setTimeout(() => {
+        window.location.href = target;
+      }, 1500);
+    }
+
     // Handle returning Google redirect sign-in (fallback when popup is blocked)
     getRedirectResult(auth)
       .then(async (cred) => {
         if (cred && cred.user) {
+          showGoogleAuthOverlay('loading', 'Connecting with Google', 'Completing your sign-in…');
           currentUser = await syncUserProfile(cred.user);
           saveCurrentUser();
-          showToast(`Welcome, ${currentUser.name}!`);
-          setTimeout(() => {
-            window.location.href = currentUser.role === 'admin' ? 'admin.html' : 'index.html';
-          }, 500);
+          finishGoogleLoginSuccess(currentUser);
         }
       })
       .catch((err) => {
+        hideGoogleAuthOverlay();
         console.warn('Google redirect sign-in failed:', err.code || err.message);
         if (err && err.code) {
           showToast(`Google sign-in failed (${err.code}).`);
@@ -2484,34 +2520,36 @@ document.addEventListener('DOMContentLoaded', () => {
       pageGoogleBtn.addEventListener('click', async () => {
         const origHtml = pageGoogleBtn.innerHTML;
         pageGoogleBtn.disabled = true;
+        showGoogleAuthOverlay('loading', 'Connecting with Google', 'Complete verification in the Google window…');
         try {
           const cred = await signInWithPopup(auth, googleProvider);
           currentUser = await syncUserProfile(cred.user);
           saveCurrentUser();
-          showToast(`Welcome, ${currentUser.name}!`);
-          setTimeout(() => {
-            window.location.href = currentUser.role === 'admin' ? 'admin.html' : 'index.html';
-          }, 500);
+          finishGoogleLoginSuccess(currentUser);
         } catch (err) {
           const code = err?.code || '';
           console.warn('Google sign-in failed:', code, err?.message);
           if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
-            showToast('Popup blocked — redirecting to Google Sign-In...');
+            showGoogleAuthOverlay('loading', 'Redirecting to Google', 'Opening secure Google Sign-In…');
             try {
               await signInWithRedirect(auth, googleProvider);
               return;
             } catch (redirectErr) {
+              hideGoogleAuthOverlay();
               console.warn('Google redirect fallback failed:', redirectErr?.code || redirectErr?.message);
               showToast(`Google sign-in failed (${redirectErr?.code || 'redirect-error'}).`);
             }
-          } else if (code === 'auth/unauthorized-domain') {
-            showToast(`Add "${window.location.hostname}" to Firebase Authorized Domains.`);
-          } else if (code === 'auth/operation-not-allowed') {
-            showToast('Enable Google Sign-In in Firebase Console → Authentication → Sign-in method.');
-          } else if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
-            showToast('Google sign-in popup was closed.');
           } else {
-            showToast(`Google sign-in failed${code ? ` (${code})` : ''}.`);
+            hideGoogleAuthOverlay();
+            if (code === 'auth/unauthorized-domain') {
+              showToast(`Add "${window.location.hostname}" to Firebase Authorized Domains.`);
+            } else if (code === 'auth/operation-not-allowed') {
+              showToast('Enable Google Sign-In in Firebase Console → Authentication → Sign-in method.');
+            } else if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+              showToast('Google sign-in popup was closed.');
+            } else {
+              showToast(`Google sign-in failed${code ? ` (${code})` : ''}.`);
+            }
           }
           pageGoogleBtn.disabled = false;
           pageGoogleBtn.innerHTML = origHtml;
