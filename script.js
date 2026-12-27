@@ -1024,6 +1024,11 @@ document.addEventListener('DOMContentLoaded', () => {
   function initHero3D() {
     const canvas = id('hero-3d-canvas');
     if (!canvas || typeof THREE === 'undefined') return;
+    // Skip decorative WebGL sparkle loop on mobile for smooth 60fps scrolling
+    if (window.innerWidth <= 768) {
+      canvas.style.display = 'none';
+      return;
+    }
 
     const getSize = () => ({
       w: canvas.clientWidth || canvas.parentElement?.clientWidth || window.innerWidth,
@@ -1093,8 +1098,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     let time = 0;
+    let heroVisible = true;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        heroVisible = entries[0]?.isIntersecting ?? true;
+      }, { threshold: 0.01 }).observe(canvas);
+    }
     function animate() {
       requestAnimationFrame(animate);
+      if (!heroVisible || document.hidden) return;
       time += 0.01;
       const posAttr = pGeo.attributes.position;
       for (let i = 0; i < pCount; i++) {
@@ -1363,6 +1375,11 @@ document.addEventListener('DOMContentLoaded', () => {
   function initBridal3D() {
     const canvas = id('bridal-3d-canvas');
     if (!canvas || typeof THREE === 'undefined') return;
+    // Skip decorative WebGL sparkle loop on mobile for smooth 60fps scrolling
+    if (window.innerWidth <= 768) {
+      canvas.style.display = 'none';
+      return;
+    }
 
     canvas.style.pointerEvents = 'none';
     const bw = canvas.clientWidth || canvas.parentElement?.clientWidth || 480;
@@ -1411,8 +1428,15 @@ document.addEventListener('DOMContentLoaded', () => {
     bScene.add(particles);
 
     let t = 0;
+    let bridalVisible = true;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        bridalVisible = entries[0]?.isIntersecting ?? true;
+      }, { threshold: 0.01 }).observe(canvas);
+    }
     function bAnimate() {
       requestAnimationFrame(bAnimate);
+      if (!bridalVisible || document.hidden) return;
       t += 0.012;
       const posAttr = pGeo.attributes.position;
       for (let i = 0; i < count; i++) {

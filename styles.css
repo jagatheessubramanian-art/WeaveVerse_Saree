@@ -1120,6 +1120,27 @@ footer{ background:var(--maroon-deep); color:var(--gold-light); padding:80px 0 3
   }
   .nav-links{ display:none; }
   .mobile-nav-btn{ display:block; }
+  /* Mobile GPU & scrolling performance optimizations */
+  .hero-bg{ animation:none !important; transform:none !important; }
+  .hero-3d-canvas, .bridal-frame-canvas{ display:none !important; }
+  .prod-card .sustain, .mobile-drawer, .wishlist-drawer-overlay, .cart-drawer-overlay{
+    backdrop-filter:none !important;
+    -webkit-backdrop-filter:none !important;
+  }
+  .why-card svg, .nav-3d-icon{ filter:none !important; }
+  .loader-bg-art, .loader-halo-glow, .loader-petal, .loader-sparkle{
+    animation-duration:0.001ms !important;
+    animation-iteration-count:1 !important;
+  }
+  main section, body > section:not(.hero):not(.contact-hero){
+    content-visibility:auto;
+    contain-intrinsic-size:auto 560px;
+  }
+  .reveal{
+    opacity:1 !important;
+    transform:none !important;
+    transition:none !important;
+  }
   .hero-content{ padding-bottom:70px; }
   .section-head{ flex-direction:column; align-items:flex-start; gap:12px; margin-bottom:36px; }
   .prod-grid{ grid-template-columns:repeat(2, 1fr); gap:16px; }
