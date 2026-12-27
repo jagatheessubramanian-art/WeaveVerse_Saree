@@ -106,9 +106,28 @@
           </div>
         </div>
       </div>
+      <button class="mobile-nav-btn" id="mobile-menu-btn" aria-label="Open menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
     </div>
   </div>
 </nav>
+
+<!-- MOBILE DRAWER MENU -->
+<div class="mobile-drawer" id="mobile-drawer">
+  <div class="mobile-drawer-content">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span class="brand" style="color:var(--ivory)">Weave<em>Verse</em></span>
+      <button id="close-mobile-menu" style="background:none; border:none; color:var(--ivory); font-size:24px;">✕</button>
+    </div>
+    <a href="index.html#collections" class="mobile-link">Collections</a>
+    <a href="index.html#trending" class="mobile-link">Sarees</a>
+    <a href="index.html#occasion" class="mobile-link">Occasion</a>
+    <a href="index.html#artisans" class="mobile-link">Artisans &amp; Timeline</a>
+    <a href="contact.html" class="mobile-link">Contact</a>
+    <a href="admin.html" class="mobile-link" id="mobile-admin-link" style="display:none;">Admin Dashboard</a>
+  </div>
+</div>
 
 <div class="wrap breadcrumb">
   <a href="index.html">Home</a> / <a href="index.html#trending">Sarees</a> / <a href="index.html#collections">Kanjivaram</a> / <span style="color:var(--maroon-deep)">Maroon Temple Silk</span>
@@ -272,7 +291,7 @@
 
 <!-- ===== STORY BEHIND THE SAREE & ARTISAN ===== -->
 <section style="padding:60px 0; background:var(--cream-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-top:40px;">
-  <div class="wrap" style="display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;">
+  <div class="wrap product-story-grid">
     <div>
       <span class="eyebrow" style="color:var(--gold)">The Story Behind the Saree</span>
       <h2 style="font-size:32px; margin:12px 0 16px; color:var(--maroon-deep);">Handwoven Three-Shuttle Temple Silk</h2>
@@ -337,12 +356,7 @@
       </div>
     </div>
   </div>
-          <p>Free domestic shipping on all handloom orders. Delivered via insured express courier in 4–6 business days. 7-day hassle-free exchange and return policy provided product tag and Silk Mark hologram remain intact.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+</section>
 
 <!-- ===================== DRAWERS & MODALS ===================== -->
 <div class="wishlist-drawer-overlay" id="wishlist-drawer-overlay" role="dialog" aria-modal="true" aria-expanded="false" aria-label="Saved Wishlist Drawer">
@@ -398,7 +412,7 @@
         </select>
       </div>
 
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+      <div class="blouse-field-row">
         <div>
           <label style="font-size:11px; font-family:var(--eyebrow); letter-spacing:.1em; text-transform:uppercase; color:var(--maroon-deep); display:block; margin-bottom:6px;">Sleeve Style</label>
           <select id="blouse-sleeve-select" style="width:100%; padding:12px; border:1px solid var(--line); background:var(--ivory); font-family:var(--body);">
@@ -620,6 +634,8 @@
       </div>
     </div>
   </div>
+</div>
+
 <!-- ===================== AUTH / LOGIN MODAL ===================== -->
 <div class="modal-overlay" id="auth-modal" role="dialog" aria-modal="true" aria-expanded="false" aria-label="Sign In or Register">
   <div class="modal-container" style="width:440px; display:block; padding:32px;">

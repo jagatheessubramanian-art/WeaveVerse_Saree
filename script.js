@@ -496,7 +496,17 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   }
-  window.addEventListener('scroll', checkReveal);
+  let scrollTicking = false;
+  function onScrollRaf() {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(() => {
+        checkReveal();
+        scrollTicking = false;
+      });
+    }
+  }
+  window.addEventListener('scroll', onScrollRaf, { passive: true });
   checkReveal();
 
   /* ==================== 5. OCCASION 10-SAREE MODAL DATABASE & TOP SCROLL ==================== */
