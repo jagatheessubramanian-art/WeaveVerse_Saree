@@ -399,6 +399,89 @@ h1,h2,h3,h4{ font-family:var(--display); font-weight:600; color:var(--maroon-dee
   width:20px; height:20px;
 }
 
+/* Mobile Drawer Profile & Logout Card */
+.mobile-account-box{
+  margin-top:auto;
+  padding:16px;
+  border:1px solid var(--gold-dim);
+  background:rgba(255, 248, 237, 0.06);
+  border-radius:4px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.mobile-account-info{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.mobile-profile-icon{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  border:1px solid var(--gold);
+  background:rgba(192, 138, 46, 0.16);
+  color:var(--gold-light);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.mobile-profile-icon svg{
+  width:20px;
+  height:20px;
+}
+.mobile-user-name{
+  font-family:var(--display);
+  font-size:18px;
+  font-weight:600;
+  color:var(--ivory);
+  line-height:1.15;
+}
+.mobile-user-role{
+  font-family:var(--eyebrow);
+  font-size:10px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--gold-light);
+  margin-top:2px;
+}
+.mobile-account-actions{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.mobile-acct-btn{
+  width:100%;
+  padding:11px 14px;
+  border-radius:2px;
+  font-family:var(--eyebrow);
+  font-size:11px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  text-align:center;
+  font-weight:600;
+  cursor:pointer;
+  text-decoration:none;
+  border:1px solid var(--gold);
+  box-sizing:border-box;
+  transition:background 0.2s ease, color 0.2s ease;
+}
+.mobile-acct-btn.primary{
+  background:var(--gold);
+  color:var(--maroon-deep);
+}
+.mobile-acct-btn.logout{
+  background:rgba(255, 248, 237, 0.08);
+  color:var(--ivory);
+  border-color:rgba(228, 201, 137, 0.65);
+}
+.mobile-acct-btn.logout:hover, .mobile-acct-btn.logout:active{
+  background:#A6283E;
+  border-color:#A6283E;
+  color:#FFFFFF;
+}
+
 /* Language Dropdown Menu (English / Tamil) */
 .nav-lang-item{ position:relative; display:flex; align-items:center; }
 .nav-lang-toggle{

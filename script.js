@@ -2305,6 +2305,51 @@ document.addEventListener('DOMContentLoaded', () => {
     tryHideLoader();
   });
 
+  // Sync Mobile Drawer Profile & Logout button with header auth state
+  const mobileUserName = id('mobile-user-name');
+  const mobileUserRole = id('mobile-user-role');
+  const mobileSigninBtn = id('mobile-signin-btn');
+  const mobileSignoutBtn = id('mobile-signout-btn');
+
+  function syncMobileAccountUI() {
+    if (!mobileUserName || !mobileUserRole) return;
+    if (currentUser) {
+      mobileUserName.textContent = currentUser.name || 'User';
+      mobileUserRole.textContent = currentUser.email || (currentUser.role === 'admin' ? 'Admin' : 'Member');
+      if (mobileSigninBtn) mobileSigninBtn.style.display = 'none';
+      if (mobileSignoutBtn) mobileSignoutBtn.style.display = 'block';
+    } else {
+      mobileUserName.textContent = 'Guest User';
+      mobileUserRole.textContent = 'Profile';
+      if (mobileSigninBtn) mobileSigninBtn.style.display = 'block';
+      if (mobileSignoutBtn) mobileSignoutBtn.style.display = 'none';
+    }
+  }
+  syncMobileAccountUI();
+
+  if (mobileSignoutBtn) {
+    mobileSignoutBtn.addEventListener('click', async () => {
+      try {
+        await signOut(auth);
+      } catch (err) {
+        console.warn('Mobile sign out warning:', err);
+      }
+      currentUser = null;
+      saveCurrentUser();
+      showToast('Signed out successfully.');
+      window.location.replace('login.html');
+    });
+  }
+
+  // Keep mobile account UI synced whenever header auth text updates
+  if (id('user-name-display')) {
+    new MutationObserver(syncMobileAccountUI).observe(id('user-name-display'), {
+      childList: true,
+      characterData: true,
+      subtree: true
+    });
+  }
+
   // Sign Out Handler (Firebase Auth -> redirect to login.html)
   if (userSignoutBtn) {
     userSignoutBtn.addEventListener('click', async () => {
