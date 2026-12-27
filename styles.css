@@ -933,48 +933,33 @@ footer{ background:var(--maroon-deep); color:var(--gold-light); padding:80px 0 3
 
 /* 3. TABLETS PORTRAIT & LARGE PHONES (641px to 768px) */
 @media (max-width: 768px){
-  body{ padding-top:52px; padding-bottom:68px; }
+  body{ padding-top:52px; padding-bottom:92px; }
   .nav{
-    top:auto !important;
-    bottom:0 !important;
-    background:var(--cream-soft) !important;
-    padding:10px 0 calc(10px + env(safe-area-inset-bottom)) !important;
-    border-top:1px solid var(--line);
-    border-bottom:none !important;
-    box-shadow:0 -4px 20px rgba(43,27,18,.12);
-  }
-  .nav .wrap{ padding:0 12px; justify-content:center; }
-  .nav .brand{
-    position:fixed;
-    top:0; left:0; right:0;
+    top:0 !important;
+    bottom:auto !important;
     height:52px;
-    background:var(--cream-soft);
-    border-bottom:1px solid var(--line);
+    background:var(--cream-soft) !important;
+    padding:0 !important;
+    border-top:none !important;
+    border-bottom:1px solid var(--line) !important;
     box-shadow:0 2px 12px rgba(43,27,18,.08);
-    display:flex; align-items:center; justify-content:center;
+  }
+  .nav .wrap{ padding:0 16px; height:52px; justify-content:center; }
+  .nav .brand{
+    position:static;
+    height:auto;
+    background:none;
+    border:none;
+    box-shadow:none;
     color:var(--maroon-deep) !important;
     font-size:23px;
-    z-index:101;
-    padding-top:env(safe-area-inset-top);
   }
-  .nav .nav-icons{
-    width:100%;
-    justify-content:space-around;
-    color:var(--maroon-deep) !important;
-    gap:0;
-  }
-  .nav-user-wrap .user-dropdown-menu{
-    top:auto;
-    bottom:calc(100% + 14px);
-    transform:translateY(-8px);
-  }
-  .nav-user-wrap:hover .user-dropdown-menu, .user-dropdown-menu.open{
-    transform:translateY(0);
-  }
+  .nav .nav-icons{ display:none !important; }
+  .mobile-pill-nav{ display:flex !important; }
   .contact-hero{ padding-top:40px; }
   .contact-float-actions{
     right:14px !important;
-    bottom:calc(82px + env(safe-area-inset-bottom)) !important;
+    bottom:calc(98px + env(safe-area-inset-bottom)) !important;
     z-index:120 !important;
   }
   .nav-links{ display:none; }
@@ -2168,7 +2153,7 @@ footer{ background:var(--maroon-deep); color:var(--gold-light); padding:80px 0 3
 @media (max-width: 600px) {
   .contact-float-actions {
     right: 14px;
-    bottom: calc(82px + env(safe-area-inset-bottom));
+    bottom: calc(98px + env(safe-area-inset-bottom));
     gap: 10px;
   }
   .float-action-btn {
@@ -2650,6 +2635,89 @@ footer{ background:var(--maroon-deep); color:var(--gold-light); padding:80px 0 3
   color: var(--brown-soft);
   margin: 0;
   letter-spacing: 0.01em;
+}
+
+/* =========================================================
+   MOBILE FLOATING PILL NAVBAR (Mobile Only <= 768px)
+   ========================================================= */
+.mobile-pill-nav {
+  display: none;
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(360px, calc(100vw - 28px));
+  height: 68px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: rgba(253, 251, 247, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(217, 201, 163, 0.55);
+  box-shadow: 0 14px 34px rgba(43, 27, 18, 0.14), 0 4px 10px rgba(43, 27, 18, 0.06);
+  align-items: center;
+  justify-content: space-around;
+  z-index: 130;
+}
+.pill-nav-item {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border: none;
+  background: transparent;
+  color: #4A4A4A;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  padding: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.22s ease, color 0.22s ease;
+}
+.pill-nav-item svg {
+  width: 24px;
+  height: 24px;
+}
+.pill-nav-item:active {
+  transform: scale(0.92);
+}
+.pill-nav-item.active {
+  color: #C08A2E;
+}
+.pill-nav-item.active::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 3px;
+  border-radius: 999px;
+  background: #C08A2E;
+}
+.pill-badge {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--maroon-deep);
+  font-family: var(--body);
+  font-size: 9.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.pill-badge[data-empty="true"] {
+  display: none;
 }
 
 @media (max-width: 640px) {

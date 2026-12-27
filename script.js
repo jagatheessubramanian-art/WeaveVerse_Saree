@@ -2715,6 +2715,97 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   init3DNavIcons();
 
+  /* ==================== 27. MOBILE FLOATING PILL NAVBAR (<= 768px) ==================== */
+  function initMobilePillNav() {
+    if (!document.getElementById('main-nav') && !document.querySelector('.nav')) return;
+    if (document.getElementById('mobile-pill-nav')) return;
+
+    const path = (window.location.pathname || '').toLowerCase();
+    const isHome = path === '/' || path.endsWith('/index.html') || path.endsWith('index.html');
+    const isContact = path.includes('contact.html');
+
+    const pill = document.createElement('nav');
+    pill.id = 'mobile-pill-nav';
+    pill.className = 'mobile-pill-nav';
+    pill.setAttribute('aria-label', 'Mobile Navigation');
+    pill.innerHTML = `
+      <a href="index.html" class="pill-nav-item ${isHome ? 'active' : ''}" aria-label="Home" title="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3.5 10.2L12 3l8.5 7.2V19a1.8 1.8 0 0 1-1.8 1.8H5.3A1.8 1.8 0 0 1 3.5 19v-8.8z"/>
+          <path d="M9.5 20.8V14h5v6.8"/>
+        </svg>
+      </a>
+      <button type="button" class="pill-nav-item ${isContact ? 'active' : ''}" id="pill-menu-btn" aria-label="Menu" title="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/>
+          <rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/>
+          <rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/>
+          <rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/>
+        </svg>
+      </button>
+      <button type="button" class="pill-nav-item" id="pill-cart-btn" aria-label="Shopping Bag" title="Bag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 8h14l-1.2 11.2a1.8 1.8 0 0 1-1.8 1.6H8a1.8 1.8 0 0 1-1.8-1.6L5 8z"/>
+          <path d="M8.8 8V6.5a3.2 3.2 0 0 1 6.4 0V8"/>
+          <path d="M9.5 12a2.5 2.5 0 0 0 5 0"/>
+        </svg>
+        <span class="pill-badge" id="pill-cart-badge" data-empty="true">0</span>
+      </button>
+      <button type="button" class="pill-nav-item" id="pill-wishlist-btn" aria-label="Wishlist" title="Wishlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6z"/>
+        </svg>
+        <span class="pill-badge" id="pill-wishlist-badge" data-empty="true">0</span>
+      </button>
+    `;
+    document.body.appendChild(pill);
+
+    // Wire buttons to existing drawers
+    const pillMenuBtn = document.getElementById('pill-menu-btn');
+    const pillCartBtn = document.getElementById('pill-cart-btn');
+    const pillWishBtn = document.getElementById('pill-wishlist-btn');
+
+    if (pillMenuBtn) {
+      pillMenuBtn.addEventListener('click', () => {
+        const trigger = document.getElementById('mobile-menu-btn');
+        if (trigger) {
+          trigger.click();
+        } else {
+          window.location.href = 'contact.html';
+        }
+      });
+    }
+    if (pillCartBtn) {
+      pillCartBtn.addEventListener('click', () => {
+        const trigger = document.getElementById('open-cart-btn');
+        if (trigger) trigger.click();
+      });
+    }
+    if (pillWishBtn) {
+      pillWishBtn.addEventListener('click', () => {
+        const trigger = document.getElementById('open-wishlist-btn');
+        if (trigger) trigger.click();
+      });
+    }
+
+    // Keep cart & wishlist counts synced with header badges
+    function syncBadge(srcId, destId) {
+      const src = document.getElementById(srcId);
+      const dest = document.getElementById(destId);
+      if (!src || !dest) return;
+      const update = () => {
+        const val = (src.textContent || '0').trim();
+        dest.textContent = val;
+        dest.setAttribute('data-empty', val === '0' || val === '' ? 'true' : 'false');
+      };
+      update();
+      new MutationObserver(update).observe(src, { childList: true, characterData: true, subtree: true });
+    }
+    syncBadge('cart-badge', 'pill-cart-badge');
+    syncBadge('wishlist-badge', 'pill-wishlist-badge');
+  }
+  initMobilePillNav();
+
   initQuickView3D();
 
 });
