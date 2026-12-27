@@ -933,7 +933,7 @@ footer{ background:var(--maroon-deep); color:var(--gold-light); padding:80px 0 3
 
 /* 3. TABLETS PORTRAIT & LARGE PHONES (641px to 768px) */
 @media (max-width: 768px){
-  body{ padding-bottom:68px; }
+  body{ padding-top:52px; padding-bottom:68px; }
   .nav{
     top:auto !important;
     bottom:0 !important;
@@ -943,9 +943,26 @@ footer{ background:var(--maroon-deep); color:var(--gold-light); padding:80px 0 3
     border-bottom:none !important;
     box-shadow:0 -4px 20px rgba(43,27,18,.12);
   }
-  .nav .wrap{ padding:0 16px; }
-  .nav .brand{ color:var(--maroon-deep) !important; font-size:21px; }
-  .nav .nav-icons{ color:var(--maroon-deep) !important; gap:12px; }
+  .nav .wrap{ padding:0 12px; justify-content:center; }
+  .nav .brand{
+    position:fixed;
+    top:0; left:0; right:0;
+    height:52px;
+    background:var(--cream-soft);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 2px 12px rgba(43,27,18,.08);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--maroon-deep) !important;
+    font-size:23px;
+    z-index:101;
+    padding-top:env(safe-area-inset-top);
+  }
+  .nav .nav-icons{
+    width:100%;
+    justify-content:space-around;
+    color:var(--maroon-deep) !important;
+    gap:0;
+  }
   .nav-user-wrap .user-dropdown-menu{
     top:auto;
     bottom:calc(100% + 14px);
@@ -954,7 +971,7 @@ footer{ background:var(--maroon-deep); color:var(--gold-light); padding:80px 0 3
   .nav-user-wrap:hover .user-dropdown-menu, .user-dropdown-menu.open{
     transform:translateY(0);
   }
-  .contact-hero{ padding-top:56px; }
+  .contact-hero{ padding-top:40px; }
   .contact-float-actions{
     right:14px !important;
     bottom:calc(82px + env(safe-area-inset-bottom)) !important;
