@@ -2949,10 +2949,33 @@ document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll(selectors).forEach((el) => translateNode(el, target));
     }
 
+    const langToggle = document.getElementById('nav-lang-toggle');
+    const langMenu = document.getElementById('lang-dropdown-menu');
+
+    function closeLangMenu() {
+      if (langMenu) langMenu.classList.remove('open');
+      if (langToggle) langToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    if (langToggle && langMenu) {
+      langToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = !langMenu.classList.contains('open');
+        langMenu.classList.toggle('open', willOpen);
+        langToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+      document.addEventListener('click', (e) => {
+        if (!langMenu.contains(e.target) && !langToggle.contains(e.target)) {
+          closeLangMenu();
+        }
+      });
+    }
+
     document.querySelectorAll('.lang-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const lang = btn.dataset.lang || 'en';
         applyLanguage(lang);
+        closeLangMenu();
         showToast(lang === 'ta' ? 'மொழி தமிழுக்கு மாற்றப்பட்டது' : 'Language switched to English');
       });
     });

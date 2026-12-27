@@ -80,16 +80,18 @@
       <li><a href="#bridal-showcase">Bridal 3D</a></li>
       <li><a href="#occasion">Occasion</a></li>
       <li class="nav-lang-item">
-        <div class="lang-switch" role="group" aria-label="Language Selector">
+        <button type="button" class="nav-lang-toggle" id="nav-lang-toggle" aria-haspopup="true" aria-expanded="false">
           <svg class="nav-3d-icon" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="9.2" fill="url(#wvGoldSide)" stroke="url(#wvGoldEdge)" stroke-width="0.6"/>
             <ellipse cx="12" cy="12" rx="4.2" ry="9.2" fill="none" stroke="#FFF5D1" stroke-width="1"/>
             <path d="M3.2 9.2h17.6M3.2 14.8h17.6" stroke="#FFF5D1" stroke-width="0.9" fill="none"/>
             <circle cx="12" cy="12" r="9.2" fill="url(#wvGoldShine)" opacity="0.22"/>
           </svg>
-          <button type="button" class="lang-btn active" data-lang="en">EN</button>
-          <span class="lang-sep">|</span>
-          <button type="button" class="lang-btn" data-lang="ta">தமிழ்</button>
+          <span>Language</span>
+        </button>
+        <div class="lang-dropdown-menu" id="lang-dropdown-menu" role="menu">
+          <button type="button" class="lang-btn lang-option active" data-lang="en" role="menuitem">English</button>
+          <button type="button" class="lang-btn lang-option" data-lang="ta" role="menuitem">தமிழ் (Tamil)</button>
         </div>
       </li>
       <li><a href="#reviews">Reviews</a></li>
