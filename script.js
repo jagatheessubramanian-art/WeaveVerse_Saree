@@ -70,25 +70,23 @@ document.addEventListener('DOMContentLoaded', () => {
   if (loaderPercent) {
     let progress = 0;
     const interval = setInterval(() => {
-      progress += Math.floor(Math.random() * 5) + 3;
+      progress += 22;
       if (progress >= 100) {
         progress = 100;
         clearInterval(interval);
-        setTimeout(() => {
-          loaderDone = true;
-          tryHideLoader();
-        }, 320);
+        loaderDone = true;
+        tryHideLoader();
       }
       loaderPercent.textContent = `Loading ${progress}%`;
       if (loaderBar) {
         loaderBar.style.setProperty('--progress', `${progress}%`);
       }
-    }, 55);
+    }, 35);
   } else if (loader) {
     setTimeout(() => {
       loaderDone = true;
       tryHideLoader();
-    }, 600);
+    }, 150);
   }
 
   /* ==================== 2. MASTER CATALOG & LOCALSTORAGE PERSISTENCE ==================== */
@@ -1037,7 +1035,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let renderer;
     try {
-      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'low-power' });
     } catch (e) {
       console.warn('WebGL unavailable for ambient hero sparkles:', e);
       return;
@@ -1050,7 +1048,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const camera = new THREE.PerspectiveCamera(45, initW / Math.max(initH, 1), 0.1, 100);
     camera.position.set(0, 0, 6);
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
     renderer.setSize(initW, initH, false);
 
     function createSparkleTexture() {
@@ -1095,7 +1093,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('pointermove', (e) => {
       mouseX = (e.clientX / window.innerWidth - 0.5) * 0.35;
       mouseY = (e.clientY / window.innerHeight - 0.5) * 0.25;
-    });
+    }, { passive: true });
 
     let time = 0;
     let heroVisible = true;
@@ -1388,8 +1386,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const bCamera = new THREE.PerspectiveCamera(45, bw / Math.max(bh, 1), 0.1, 100);
     bCamera.position.set(0, 0, 5);
 
-    const bRenderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-    bRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const bRenderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'low-power' });
+    bRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
     bRenderer.setSize(bw, bh, false);
 
     // Delicate glowing golden dust particles drifting over the bridal portrait

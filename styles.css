@@ -671,7 +671,7 @@ h1,h2,h3,h4{ font-family:var(--display); font-weight:600; color:var(--maroon-dee
   background-size: cover;
   background-position: 72% 20%;
   background-repeat: no-repeat;
-  animation: kenburns 24s ease-in-out infinite alternate;
+  transform: translateZ(0);
 }
 @keyframes kenburns{ 0%{ transform:scale(1) translate(0,0);} 100%{ transform:scale(1.06) translate(-0.8%,-0.5%);} }
 .hero-silk{
@@ -754,7 +754,7 @@ section{ position:relative; padding:100px 0; }
 .prod-quick{
   position:absolute; left:14px; right:14px; bottom:-46px; background:rgba(251,246,234,.96);
   display:flex; justify-content:space-around; padding:11px 0; transition:bottom .35s ease;
-  border-radius:2px; backdrop-filter:blur(4px); box-shadow:0 4px 15px rgba(0,0,0,0.15); z-index:3;
+  border-radius:2px; box-shadow:0 4px 12px rgba(0,0,0,0.15); z-index:3;
 }
 .prod-card:hover .prod-quick{ bottom:14px; }
 .prod-quick button{ background:none; border:none; color:var(--maroon-deep); padding:6px 12px; cursor:pointer; transition:transform 0.2s ease, color 0.2s ease; }
@@ -1135,6 +1135,12 @@ footer{ background:var(--maroon-deep); color:var(--gold-light); padding:80px 0 3
 /* =========================================================
    COMPREHENSIVE MULTI-DEVICE RESPONSIVE BREAKPOINTS
    ========================================================= */
+
+/* Below-the-fold rendering optimization for desktop & mobile */
+body > section:not(.hero):not(.contact-hero){
+  content-visibility:auto;
+  contain-intrinsic-size:auto 620px;
+}
 
 /* 1. LARGE DESKTOPS & LAPTOPS (1025px to 1280px) */
 @media (max-width: 1200px){
