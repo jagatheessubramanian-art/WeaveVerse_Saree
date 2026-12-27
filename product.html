@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Maroon Temple Silk — 3D Interactive Kanchipuram | WeaveVerse</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore handwoven Indian silk sarees in interactive 360° 3D view with real-time colorway switching, silk mark details, and custom blouse options at WeaveVerse.">
+<meta property="og:title" content="WeaveVerse — Interactive 3D Handloom Saree Showcase">
+<meta property="og:description" content="Inspect handwoven Kanjivaram, Banarasi, and Organza sarees in 360° 3D.">
+<meta property="og:type" content="product">
+<meta property="og:image" content="images/maroon_main.jpg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Cinzel:wght@400;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<!-- Three.js, GSAP, and OrbitControls CDNs -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+
+<!-- ===================== ROYAL SAREE & LOTUS PRELOADER ===================== -->
+<div id="weave-loader" role="status" aria-label="Loading WeaveVerse">
+  <div class="loader-bg-art" aria-hidden="true"></div>
+  <div class="loader-vignette" aria-hidden="true"></div>
+  <div class="loader-halo-glow" aria-hidden="true"></div>
+  <div class="loader-petals" aria-hidden="true">
+    <span class="loader-petal p1"></span>
+    <span class="loader-petal p2"></span>
+    <span class="loader-petal p3"></span>
+    <span class="loader-petal p4"></span>
+    <span class="loader-petal p5"></span>
+    <span class="loader-petal p6"></span>
+  </div>
+  <div class="loader-sparkles" aria-hidden="true">
+    <span class="loader-sparkle s1"></span>
+    <span class="loader-sparkle s2"></span>
+    <span class="loader-sparkle s3"></span>
+    <span class="loader-sparkle s4"></span>
+    <span class="loader-sparkle s5"></span>
+    <span class="loader-sparkle s6"></span>
+  </div>
+  <div class="loader-ui">
+    <div class="loader-loading-text">Loading...</div>
+    <div class="loader-track-wrap">
+      <div class="loader-track">
+        <div class="loader-bar"></div>
+      </div>
+      <svg class="loader-lotus" viewBox="0 0 80 60" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="lotusGoldP" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff2c4"/>
+            <stop offset="55%" stop-color="#e5b452"/>
+            <stop offset="100%" stop-color="#9e6b1d"/>
+          </linearGradient>
+        </defs>
+        <path d="M40 6 C46 18, 49 30, 40 44 C31 30, 34 18, 40 6 Z" fill="url(#lotusGoldP)" stroke="#3d0b14" stroke-width="1"/>
+        <path d="M36 44 C24 38, 18 26, 20 14 C29 20, 35 30, 36 44 Z" fill="url(#lotusGoldP)" stroke="#3d0b14" stroke-width="1"/>
+        <path d="M44 44 C56 38, 62 26, 60 14 C51 20, 45 30, 44 44 Z" fill="url(#lotusGoldP)" stroke="#3d0b14" stroke-width="1"/>
+        <path d="M33 46 C20 46, 10 38, 8 28 C18 30, 28 36, 33 46 Z" fill="url(#lotusGoldP)" stroke="#3d0b14" stroke-width="1"/>
+        <path d="M47 46 C60 46, 70 38, 72 28 C62 30, 52 36, 47 46 Z" fill="url(#lotusGoldP)" stroke="#3d0b14" stroke-width="1"/>
+        <path d="M40 46 C34 49, 28 52, 22 50 C28 54, 35 55, 40 53 C45 55, 52 54, 58 50 C52 52, 46 49, 40 46 Z" fill="url(#lotusGoldP)"/>
+      </svg>
+    </div>
+    <div class="loader-progress-text" id="loader-percentage">Loading 0%</div>
+  </div>
+</div>
+
+<nav class="nav nav-page">
+  <div class="wrap">
+    <a href="index.html" class="brand">Weave<em>Verse</em></a>
+    <ul class="nav-links">
+      <li><a href="index.html#collections">Collections</a></li>
+      <li><a href="index.html#trending">Sarees</a></li>
+      <li><a href="index.html#occasion">Occasion</a></li>
+      <li><a href="index.html#artisans">Artisans</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li id="nav-admin-item" style="display:none;"><a href="admin.html">Admin</a></li>
+    </ul>
+    <div class="nav-icons">
+      <button class="nav-icon-btn" id="open-search-btn" title="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </button>
+      <button class="nav-icon-btn" id="open-wishlist-btn" title="Saved Wishlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6z"/></svg>
+        <span class="badge" id="wishlist-badge">0</span>
+      </button>
+      <button class="nav-icon-btn" id="open-cart-btn" title="View Bag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L4.5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+        <span class="badge" id="cart-badge">0</span>
+      </button>
+      <div class="nav-user-wrap" id="nav-user-wrap">
+        <button class="nav-icon-btn" id="open-auth-btn" title="Sign In / Account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+        </button>
+        <div class="user-dropdown-menu" id="user-dropdown-menu">
+          <div class="user-dropdown-info">
+            <div class="user-name-display" id="user-name-display">Guest User</div>
+            <div class="user-role-badge" id="user-role-badge">Role: Guest</div>
+          </div>
+          <div class="user-dropdown-actions">
+            <button id="user-signout-btn" class="dropdown-action-btn" style="display:none;">Sign Out</button>
+            <a href="login.html" id="user-signin-modal-btn" class="dropdown-action-btn" style="text-decoration:none; display:inline-block; box-sizing:border-box;">Sign In / Register</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap breadcrumb">
+  <a href="index.html">Home</a> / <a href="index.html#trending">Sarees</a> / <a href="index.html#collections">Kanjivaram</a> / <span style="color:var(--maroon-deep)">Maroon Temple Silk</span>
+</div>
+
+<div class="wrap product-main">
+  <!-- ===== REAL 360° 3D INSPECTION VIEWER & GALLERY ===== -->
+  <div>
+    <!-- View Switcher Tabs -->
+    <div class="viewer-tabs">
+      <button class="view-tab active" id="tab-btn-3d" data-view="3d">✨ 360° 3D Inspection Viewer</button>
+      <button class="view-tab" id="tab-btn-2d" data-view="2d">🖼️ High-Res Photo Gallery</button>
+    </div>
+
+    <!-- 3D WebGL Canvas Container -->
+    <div class="product-3d-wrapper" id="p3d-wrapper">
+      <canvas id="product-3d-canvas" class="product-3d-canvas"></canvas>
+      
+      <!-- Interactive Toolbar -->
+      <div class="p3d-controls-bar">
+        <button id="p3d-rotate-toggle" title="Auto Rotate">🔄 <span>Auto Rotate</span></button>
+        <button id="p3d-inspect-btn" title="Inspect Fabric Grain">🔬 <span>Inspect Fabric</span></button>
+        <button id="p3d-reset-btn" title="Reset View">↺ <span>Reset View</span></button>
+        <button id="p3d-fullscreen-btn" title="Fullscreen">⛶ <span>Fullscreen</span></button>
+      </div>
+
+      <!-- Macro Fabric Callout Pins -->
+      <div class="fabric-pins-layer" id="fabric-pins-layer" style="display:none;">
+        <div class="inspect-pin pin-1">
+          <span class="pin-dot"></span>
+          <div class="pin-card"><b>Pure Mulberry Silk</b><span>320 GSM High Density Warp</span></div>
+        </div>
+        <div class="inspect-pin pin-2">
+          <span class="pin-dot"></span>
+          <div class="pin-card"><b>Handwoven 24k Gold Zari</b><span>Real Silver Threads Plated in Pure Gold</span></div>
+        </div>
+        <div class="inspect-pin pin-3">
+          <span class="pin-dot"></span>
+          <div class="pin-card"><b>Temple Korvai Border</b><span>Interlocked Three-Shuttle Craftsmanship</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2D Photo Gallery Container (Hidden by Default) -->
+    <div id="p2d-wrapper" style="display:none;">
+      <div class="gallery-main" id="galleryMain">
+        <img id="main-product-img" src="images/maroon_main.jpg" alt="Maroon Kanjivaram silk saree, full drape">
+        <span class="zoom-hint">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg>
+          Hover &amp; Click to inspect zari weave
+        </span>
+      </div>
+      <div class="thumb-row">
+        <div class="thumb active" data-full="images/maroon_main.jpg">
+          <img loading="lazy" src="images/maroon_main.jpg" alt="Full drape">
+        </div>
+        <div class="thumb" data-full="images/gold_zari.jpg">
+          <img loading="lazy" src="images/gold_zari.jpg" alt="Gold Zari detail">
+        </div>
+        <div class="thumb" data-full="images/emerald_green.jpg">
+          <img loading="lazy" src="images/emerald_green.jpg" alt="Emerald Organza detail">
+        </div>
+        <div class="thumb" data-full="images/royal_blue.jpg">
+          <img loading="lazy" src="images/royal_blue.jpg" alt="Royal Blue Silk detail">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PRODUCT INFO & REAL-TIME 3D COLORWAY MORPH ===== -->
+  <div class="product-info">
+    <span class="region">Kanchipuram, Tamil Nadu</span>
+    <h1>Maroon Temple Silk</h1>
+    <div class="review-stars" style="margin-bottom:6px;">★★★★★ <span style="font-family:var(--body); font-size:12px; color:var(--brown-soft);">(212 reviews)</span></div>
+    <div class="price-row">
+      <span class="price">₹18,500</span>
+      <span class="old-price">₹24,000</span>
+      <span class="save">Save 23%</span>
+    </div>
+    <p class="product-desc">A pure mulberry-silk Kanjivaram in deep maroon, joined at the border in the traditional three-shuttle technique so the gold temple border can outlive the fabric itself. Handwoven over 14 days by the Narayanan family workshop in Kanchipuram.</p>
+
+    <!-- REAL-TIME 3D COLOR MORPH SWATCHES -->
+    <div>
+      <span class="eyebrow" style="margin-bottom:12px; display:inline-flex;">Colourway: <b id="color-label" style="color:var(--maroon-deep); margin-left:6px;">Deep Maroon</b></span>
+      <div class="swatches" id="product-swatches">
+        <div class="swatch active" data-color="Deep Maroon" data-3d-color="#6E1423" data-img="images/maroon_main.jpg" style="background:#6E1423;" title="Deep Maroon"></div>
+        <div class="swatch" data-color="Gold Zari Ochre" data-3d-color="#C08A2E" data-img="images/gold_zari.jpg" style="background:#C08A2E;" title="Gold Zari Ochre"></div>
+        <div class="swatch" data-color="Emerald Green Handloom" data-3d-color="#0F3D2E" data-img="images/emerald_green.jpg" style="background:#0F3D2E;" title="Emerald Green Handloom"></div>
+        <div class="swatch" data-color="Midnight Royal Blue" data-3d-color="#1B2A4A" data-img="images/royal_blue.jpg" style="background:#1B2A4A;" title="Midnight Royal Blue"></div>
+        <div class="swatch" data-color="Bengal Linen Rose" data-3d-color="#8A2233" data-img="images/kanjivaram_bridal.jpg" style="background:#8A2233;" title="Bengal Linen Rose"></div>
+        <div class="swatch" data-color="Onyx Black Zari" data-3d-color="#1F1517" data-img="images/black_gold.jpg" style="background:#1F1517;" title="Onyx Black Zari"></div>
+      </div>
+    </div>
+
+    <!-- BLOUSE CUSTOMIZATION -->
+    <div class="blouse-box">
+      <img loading="lazy" id="blouse-box-img" src="images/gold_zari.jpg" alt="Matching blouse fabric">
+      <div>
+        <div style="font-family:var(--eyebrow); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--maroon-deep);">Matching Blouse Included</div>
+        <div id="blouse-selected-opt" style="font-size:12.5px; color:var(--brown-soft); margin-top:4px;">Unstitched fabric included (80 cm)</div>
+      </div>
+      <button class="btn btn-line" id="open-blouse-modal" data-blouse-toggle>Customize 3D</button>
+    </div>
+
+    <div class="qty-row">
+      <span class="eyebrow">Quantity</span>
+      <div class="qty-box">
+        <button data-action="dec">−</button><span id="prod-qty-val">1</span><button data-action="inc">+</button>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <button class="icon-btn" data-wishlist title="Add to Wishlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.6z"/></svg>
+      </button>
+      <button class="btn btn-line" data-add-cart style="flex:1.4;">Add to Cart</button>
+      <button class="btn btn-solid" data-buy-now style="flex:1.4;">Buy Now</button>
+    </div>
+
+    <div class="delivery-info">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18M3 6h18M3 18h18"/></svg> Free insured delivery, 4–6 business days</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg> Certified handloom — Silk Mark verified</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11z"/></svg> 7-day easy returns &amp; exchange</div>
+    </div>
+
+    <!-- ACCORDIONS -->
+    <div>
+      <div class="accordion-item open">
+        <div class="accordion-head">Fabric Details &amp; Care <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+        <div class="accordion-body">
+          <p>100% mulberry silk, 320 GSM. Zari border: silver thread dipped in gold. Dry clean only; store wrapped in muslin, away from direct light. Avoid folding along the zari border to prevent breakage.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-head">Compare Fabrics <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+        <div class="accordion-body">
+          <div style="display:flex; gap:8px; margin-bottom:12px;">
+            <button class="tag-btn fabric-tab active" data-fabric="silk">Silk</button>
+            <button class="tag-btn fabric-tab" data-fabric="cotton">Cotton</button>
+            <button class="tag-btn fabric-tab" data-fabric="linen">Linen</button>
+            <button class="tag-btn fabric-tab" data-fabric="organza">Organza</button>
+          </div>
+          <div class="fabric-compare">
+            <div class="fh">Type</div><div class="fh">Weight</div><div class="fh">Sheen</div><div class="fh">Best For</div>
+            <div data-col="silk" class="active-col">Silk</div><div data-col="silk" class="active-col">Heavy</div><div data-col="silk" class="active-col">High</div><div data-col="silk" class="active-col">Weddings</div>
+            <div data-col="cotton">Cotton</div><div data-col="cotton">Light</div><div data-col="cotton">Matte</div><div data-col="cotton">Everyday</div>
+            <div data-col="linen">Linen</div><div data-col="linen">Medium</div><div data-col="linen">Low</div><div data-col="linen">Office</div>
+            <div data-col="organza">Organza</div><div data-col="organza">Sheer</div><div data-col="organza">Glossy</div><div data-col="organza">Festive</div>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <div class="accordion-head">Shipping &amp; Returns <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+        <div class="accordion-body">
+          <p>Dispatched within 2 business days. Free tracked, insured shipping across India. International shipping available at checkout. Returns accepted within 7 days if the saree is unworn with tags attached.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== STORY BEHIND THE SAREE & ARTISAN ===== -->
+<section style="padding:60px 0; background:var(--cream-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-top:40px;">
+  <div class="wrap" style="display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;">
+    <div>
+      <span class="eyebrow" style="color:var(--gold)">The Story Behind the Saree</span>
+      <h2 style="font-size:32px; margin:12px 0 16px; color:var(--maroon-deep);">Handwoven Three-Shuttle Temple Silk</h2>
+      <p style="font-size:14.5px; color:var(--brown-soft); line-height:1.8;">Each Maroon Temple Silk saree requires two weavers sitting side-by-side at the loom for 14 straight days. Using three independent shuttles, the pure silver-gold zari border is interlocked with the deep maroon mulberry silk warp in the traditional <i>Korvai</i> technique.</p>
+    </div>
+    <div style="background:var(--ivory); padding:28px; border:1px solid var(--gold); border-radius:2px;">
+      <span class="eyebrow" style="color:var(--gold)">Meet the Master Artisan</span>
+      <h3 style="font-size:24px; margin:10px 0 6px; color:var(--maroon-deep);">S. Narayanan Workshop</h3>
+      <p style="font-size:13.5px; color:var(--brown-soft); line-height:1.7;">5th Generation Master Loom Guild in Kanchipuram, Tamil Nadu. Over 40 years preserving authentic temple korvai silk weaving.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><span class="eyebrow">Reviews</span><h2 class="section-title">212 Reviews</h2></div>
+    </div>
+    <div class="review-track">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-quote">The zari border caught the light beautifully at my sister's wedding.</p>
+        <div class="review-person"><img loading="lazy" src="images/kanjivaram_bridal.jpg" alt="Customer"><div><b>Sanjana V.</b><span>Hyderabad</span></div></div>
+      </div>
+      <div class="review-card reveal reveal-delay-1">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-quote">Heavier than I expected in the best way — drapes beautifully without slipping.</p>
+        <div class="review-person"><img loading="lazy" src="images/banarasi_festive.jpg" alt="Customer"><div><b>Divya S.</b><span>Pune</span></div></div>
+      </div>
+      <div class="review-card reveal reveal-delay-2">
+        <div class="review-stars">★★★★☆</div>
+        <p class="review-quote">Beautiful piece, blouse fabric was slightly different shade than shown online.</p>
+        <div class="review-person"><img loading="lazy" src="images/chanderi_everyday.jpg" alt="Customer"><div><b>Ritu M.</b><span>Delhi</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RELATED SAREES ===== -->
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><span class="eyebrow">Complete the Look</span><h2 class="section-title">Matching Blouse Fabrics</h2></div>
+    </div>
+    <div class="prod-grid">
+      <div class="prod-card reveal">
+        <div class="prod-media"><img loading="lazy" src="images/gold_zari.jpg" alt="Gold zari blouse fabric"></div>
+        <div class="prod-info"><span class="region">Blouse Fabric</span><h4>Gold Zari Border</h4><div class="prod-price"><span>₹2,400</span></div></div>
+      </div>
+      <div class="prod-card reveal reveal-delay-1">
+        <div class="prod-media"><img loading="lazy" src="images/maroon_main.jpg" alt="Plain silk blouse fabric"></div>
+        <div class="prod-info"><span class="region">Blouse Fabric</span><h4>Plain Maroon Silk</h4><div class="prod-price"><span>₹1,800</span></div></div>
+      </div>
+      <div class="prod-card reveal reveal-delay-2">
+        <div class="prod-media"><img loading="lazy" src="images/royal_blue.jpg" alt="Related saree"></div>
+        <div class="prod-info"><span class="region">Kanchipuram</span><h4>Wine Temple Silk</h4><div class="prod-price"><span>₹19,900</span></div></div>
+      </div>
+      <div class="prod-card reveal reveal-delay-3">
+        <div class="prod-media"><img loading="lazy" src="images/emerald_green.jpg" alt="Related saree"></div>
+        <div class="prod-info"><span class="region">Kanchipuram</span><h4>Rust Zari Silk</h4><div class="prod-price"><span>₹17,200</span></div></div>
+      </div>
+    </div>
+  </div>
+          <p>Free domestic shipping on all handloom orders. Delivered via insured express courier in 4–6 business days. 7-day hassle-free exchange and return policy provided product tag and Silk Mark hologram remain intact.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== DRAWERS & MODALS ===================== -->
+<div class="wishlist-drawer-overlay" id="wishlist-drawer-overlay" role="dialog" aria-modal="true" aria-expanded="false" aria-label="Saved Wishlist Drawer">
+  <div class="wishlist-drawer">
+    <div class="wishlist-header">
+      <h3>Saved Wishlist</h3>
+      <button class="cart-close-btn" id="close-wishlist-btn" aria-label="Close Wishlist Drawer">✕</button>
+    </div>
+    <div class="wishlist-body" id="wishlist-items-container"></div>
+  </div>
+</div>
+
+<div class="cart-drawer-overlay" id="cart-drawer-overlay" role="dialog" aria-modal="true" aria-expanded="false" aria-label="Shopping Bag Drawer">
+  <div class="cart-drawer">
+    <div class="cart-header">
+      <h3>Your Shopping Bag</h3>
+      <button class="cart-close-btn" id="close-cart-btn" aria-label="Close Shopping Bag Drawer">✕</button>
+    </div>
+    <div class="cart-body" id="cart-items-container"></div>
+    <div class="cart-footer">
+      <div class="cart-subtotal">
+        <span>Subtotal</span>
+        <span id="cart-subtotal-val">₹18,500</span>
+      </div>
+      <button class="btn btn-solid" id="cart-checkout-btn" style="width:100%; justify-content:center;">Proceed to Checkout</button>
+    </div>
+  </div>
+</div>
+
+<div class="search-modal-overlay" id="search-modal-overlay" role="dialog" aria-modal="true" aria-expanded="false" aria-label="Live Search Modal">
+  <button class="modal-close" id="close-search-btn" style="color:var(--ivory)" aria-label="Close Search">✕</button>
+  <div class="search-input-wrap">
+    <input type="text" id="live-search-input" placeholder="Search Kanjivaram, Banarasi, Silk...">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+  </div>
+  <div class="search-results-grid" id="search-results-container"></div>
+</div>
+
+<!-- ===================== BLOUSE CUSTOMIZATION MODAL ===================== -->
+<div class="modal-overlay" id="blouse-modal" role="dialog" aria-modal="true" aria-expanded="false" aria-label="3D Blouse Customization Modal">
+  <div class="modal-container" style="width:520px; display:block;">
+    <button class="modal-close" id="close-blouse-modal" aria-label="Close Blouse Customizer">✕</button>
+    <span class="eyebrow" style="color:var(--gold)">3D Tailoring Atelier</span>
+    <h2 style="font-size:26px; margin:8px 0 18px;">Customize Your Blouse</h2>
+    
+    <form id="blouse-form" style="display:flex; flex-direction:column; gap:16px;">
+      <div>
+        <label style="font-size:11px; font-family:var(--eyebrow); letter-spacing:.1em; text-transform:uppercase; color:var(--maroon-deep); display:block; margin-bottom:6px;">Stitching Package</label>
+        <select id="blouse-type-select" style="width:100%; padding:12px; border:1px solid var(--line); background:var(--ivory); font-family:var(--body);">
+          <option value="Unstitched (Fabric only)">Unstitched Matching Silk Fabric (Free)</option>
+          <option value="Standard Tailored Stitching (+₹1,200)">Standard Tailored Stitching (+₹1,200)</option>
+          <option value="Padded Designer Custom (+₹1,800)">Padded Designer Custom (+₹1,800)</option>
+        </select>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+        <div>
+          <label style="font-size:11px; font-family:var(--eyebrow); letter-spacing:.1em; text-transform:uppercase; color:var(--maroon-deep); display:block; margin-bottom:6px;">Sleeve Style</label>
+          <select id="blouse-sleeve-select" style="width:100%; padding:12px; border:1px solid var(--line); background:var(--ivory); font-family:var(--body);">
+            <option value="Elbow Length with Zari Border">Elbow Length with Zari Border</option>
+            <option value="Full Sleeve Zari Velvet">Full Sleeve Zari Brocade</option>
+            <option value="Cap Sleeve Classic">Cap Sleeve Classic</option>
+            <option value="Sleeveless Modern Royal">Sleeveless Modern Royal</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:11px; font-family:var(--eyebrow); letter-spacing:.1em; text-transform:uppercase; color:var(--maroon-deep); display:block; margin-bottom:6px;">Neckline Style</label>
+          <select id="blouse-neck-select" style="width:100%; padding:12px; border:1px solid var(--line); background:var(--ivory); font-family:var(--body);">
+            <option value="Royal High Neck Temple">Royal High Neck Temple</option>
+            <option value="Deep Sweetheart Cut">Deep Sweetheart Cut</option>
+            <option value="Classic V-Neck">Classic V-Neck</option>
+            <option value="Boat Neck Embroidered">Boat Neck Embroidered</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label style="font-size:11px; font-family:var(--eyebrow); letter-spacing:.1em; text-transform:uppercase; color:var(--maroon-deep); display:block; margin-bottom:6px;">Zari Embroidery Motif</label>
+        <select id="blouse-zari-select" style="width:100%; padding:12px; border:1px solid var(--line); background:var(--ivory); font-family:var(--body);">
+          <option value="Heavy Temple Border Sleeves">Heavy Temple Border Sleeves</option>
+          <option value="All-Over Ashrafi Gold Booti">All-Over Ashrafi Gold Booti</option>
+          <option value="Minimal Piping Border">Minimal Piping Border</option>
+        </select>
+      </div>
+
+      <div style="display:flex; gap:12px; margin-top:8px;">
+        <button type="button" class="btn btn-solid" id="apply-blouse-3d" style="flex:1; justify-content:center;">Preview on 3D Model ✨</button>
+        <button type="submit" class="btn btn-line" style="flex:1; justify-content:center;">Save Customization</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== LUXURY MULTI-STEP CHECKOUT MODAL ===================== -->
+<div class="checkout-modal-overlay" id="checkout-modal-overlay" role="dialog" aria-modal="true" aria-expanded="false" aria-label="Checkout Modal">
+  <div class="checkout-modal-container">
+    <button class="modal-close" id="close-checkout-btn" aria-label="Close Checkout">✕</button>
+    
+    <div class="checkout-steps-bar">
+      <div class="chk-step active" id="chk-step-pill-1">1. Shipping Address</div>
+      <div class="chk-step" id="chk-step-pill-2">2. Payment Method</div>
+      <div class="chk-step" id="chk-step-pill-3">3. Confirmation</div>
+    </div>
+
+    <div class="checkout-body-grid">
+      <!-- LEFT STEP CONTENT -->
+      <div class="checkout-form-area">
+        <!-- STEP 1: SHIPPING ADDRESS -->
+        <div class="chk-step-panel active" id="chk-step-1">
+          <h3 class="chk-heading">Delivery Address</h3>
+          <p class="chk-sub">Enter where your insured handloom package should be delivered.</p>
+          
+          <form id="chk-address-form" onsubmit="event.preventDefault();">
+            <div class="chk-field-group">
+              <label>Full Name *</label>
+              <input type="text" id="chk-name" placeholder="e.g. Sanjana Verma" required>
+            </div>
+            <div class="chk-field-row">
+              <div class="chk-field-group">
+                <label>Email Address *</label>
+                <input type="email" id="chk-email" placeholder="sanjana@example.com" required>
+              </div>
+              <div class="chk-field-group">
+                <label>Phone Number *</label>
+                <input type="tel" id="chk-phone" placeholder="+91 98765 43210" required>
+              </div>
+            </div>
+            <div class="chk-field-group">
+              <label>Shipping Address (House, Street, Area) *</label>
+              <input type="text" id="chk-address" placeholder="Flat 402, Royal Gardens, Jubilee Hills" required>
+            </div>
+            <div class="chk-field-row">
+              <div class="chk-field-group">
+                <label>City *</label>
+                <input type="text" id="chk-city" placeholder="Hyderabad" required>
+              </div>
+              <div class="chk-field-group">
+                <label>Pincode *</label>
+                <input type="text" id="chk-pincode" placeholder="500033" required>
+              </div>
+            </div>
+            <button type="button" class="btn btn-solid" id="chk-to-step2" style="width:100%; justify-content:center; margin-top:16px;">Continue to Payment →</button>
+          </form>
+        </div>
+
+        <!-- STEP 2: PAYMENT METHOD -->
+        <div class="chk-step-panel" id="chk-step-2" style="display:none;">
+          <h3 class="chk-heading">Select Payment Option</h3>
+          <p class="chk-sub">Encrypted 256-bit SSL secured transaction.</p>
+
+          <div class="payment-options-grid">
+            <label class="pay-option-card active">
+              <input type="radio" name="pay-method" value="upi" checked>
+              <div class="pay-opt-info">
+                <b>Instant UPI (GPay / PhonePe / Paytm / BHIM)</b>
+                <span>Instant 5% Cashback on Handloom Purchases</span>
+              </div>
+            </label>
+            <label class="pay-option-card">
+              <input type="radio" name="pay-method" value="card">
+              <div class="pay-opt-info">
+                <b>Credit / Debit Card</b>
+                <span>Visa, Mastercard, RuPay, Amex</span>
+              </div>
+            </label>
+            <label class="pay-option-card">
+              <input type="radio" name="pay-method" value="netbanking">
+              <div class="pay-opt-info">
+                <b>Net Banking</b>
+                <span>HDFC, ICICI, SBI, Axis, Kotak</span>
+              </div>
+            </label>
+            <label class="pay-option-card">
+              <input type="radio" name="pay-method" value="cod">
+              <div class="pay-opt-info">
+                <b>Cash on Delivery</b>
+                <span>Pay upon receiving Silk Mark verified parcel</span>
+              </div>
+            </label>
+          </div>
+
+          <div id="upi-details-box" class="pay-details-box">
+            <div class="qr-mock-box">
+              <div class="qr-code">
+                <svg viewBox="0 0 100 100" fill="var(--maroon-deep)"><rect x="10" y="10" width="30" height="30" /><rect x="60" y="10" width="30" height="30" /><rect x="10" y="60" width="30" height="30" /><rect x="20" y="20" width="10" height="10" fill="var(--gold-light)"/><rect x="70" y="20" width="10" height="10" fill="var(--gold-light)"/><rect x="20" y="70" width="10" height="10" fill="var(--gold-light)"/><rect x="45" y="45" width="10" height="10"/></svg>
+              </div>
+              <div>
+                <b>Scan UPI QR Code</b>
+                <div style="font-size:12px; color:var(--gold);">UPI ID: weaveverse@bank</div>
+                <div style="font-size:11px; color:var(--brown-soft); margin-top:4px;">Approve in GPay, PhonePe, or Paytm</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:12px; margin-top:20px;">
+            <button class="btn btn-line" id="chk-back-to-step1">← Back</button>
+            <button class="btn btn-solid" id="chk-place-order-btn" style="flex:1; justify-content:center;">Complete Order ₹<span id="chk-pay-btn-amount">18,500</span></button>
+          </div>
+        </div>
+
+        <!-- STEP 3: ORDER CONFIRMATION -->
+        <div class="chk-step-panel" id="chk-step-3" style="display:none; text-align:center; padding:20px 0;">
+          <div class="success-icon-badge">✨</div>
+          <span class="eyebrow" style="color:var(--gold)">Order Placed Successfully</span>
+          <h2 style="font-size:32px; color:var(--maroon-deep); margin:8px 0;">Thank You for Supporting Handloom Weavers</h2>
+          <div class="order-id-pill" id="chk-conf-order-id">Order ID: #WV-2026-9842</div>
+          <p style="color:var(--brown-soft); max-width:440px; margin:12px auto 24px; font-size:14px;">Your order is being prepared at the weaver guild. A tracking link has been sent to your email.</p>
+          <div class="conf-delivery-badge">🚚 Estimated Delivery: <b id="chk-conf-delivery-date">3 - 5 Business Days</b></div>
+          <button class="btn btn-solid" id="chk-close-final-btn" style="margin-top:24px; display:inline-flex;">Return to Storefront</button>
+        </div>
+      </div>
+
+      <!-- RIGHT SUMMARY SIDEBAR -->
+      <div class="checkout-summary-sidebar">
+        <h4>Order Summary</h4>
+        <div class="chk-summary-items" id="chk-summary-items"></div>
+        <div class="chk-summary-row">
+          <span>Subtotal</span>
+          <span id="chk-sum-subtotal">₹18,500</span>
+        </div>
+        <div class="chk-summary-row">
+          <span>Insured Express Shipping</span>
+          <span style="color:var(--gold); font-weight:600;">FREE</span>
+        </div>
+        <div class="chk-summary-row">
+          <span>GST (5% Included)</span>
+          <span id="chk-sum-gst">₹925</span>
+        </div>
+        <div class="chk-summary-row total">
+          <span>Grand Total</span>
+          <span id="chk-sum-total">₹18,500</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== AR / VIRTUAL TRY-ON (VTO) CAMERA MODAL ===================== -->
+<div class="ar-vto-modal-overlay" id="ar-vto-modal" role="dialog" aria-modal="true" aria-expanded="false" aria-label="AR Virtual Try-On Modal">
+  <div class="ar-vto-container">
+    <button class="modal-close" id="close-ar-vto-btn" aria-label="Close AR Try On" style="color:var(--ivory); z-index:10;">✕</button>
+
+    <div class="ar-vto-header">
+      <div class="ar-live-badge"><span class="badge-dot"></span> LIVE AR Virtual Drape Studio</div>
+      <h3 id="ar-vto-saree-title">Maroon Temple Silk — AR Try-On</h3>
+    </div>
+
+    <div class="ar-vto-viewport">
+      <!-- Real Camera Video Stream -->
+      <video id="ar-video-feed" autoplay playsinline muted></video>
+      
+      <!-- Interactive AR Overlay Canvas -->
+      <canvas id="ar-canvas"></canvas>
+
+      <!-- Mannequin Shoulder Guide Overlay -->
+      <div class="ar-guide-overlay">
+        <div class="ar-guide-frame"></div>
+        <div class="ar-guide-text">Align your shoulders &amp; torso inside frame</div>
+      </div>
+
+      <!-- AR Control Overlay Buttons -->
+      <div class="ar-controls-bar">
+        <button id="ar-flip-cam-btn" title="Flip Camera">🔄 <span>Flip Camera</span></button>
+        <button id="ar-snapshot-btn" title="Capture Look">📸 <span>Capture Look</span></button>
+        <button id="ar-demo-toggle-btn" title="Toggle Demo Mode">🎭 <span>Model Mode</span></button>
+      </div>
+
+      <!-- AR Live Color Swatch Switcher -->
+      <div class="ar-swatch-bar" id="ar-swatch-bar">
+        <span class="ar-swatch-label">AR Drape Shade:</span>
+        <div class="swatch active" data-ar-color="#6E1423" style="background:#6E1423;" title="Maroon"></div>
+        <div class="swatch" data-ar-color="#C08A2E" style="background:#C08A2E;" title="Gold Zari"></div>
+        <div class="swatch" data-ar-color="#0F3D2E" style="background:#0F3D2E;" title="Emerald Green"></div>
+        <div class="swatch" data-ar-color="#1B2A4A" style="background:#1B2A4A;" title="Royal Blue"></div>
+      </div>
+    </div>
+  </div>
+<!-- ===================== AUTH / LOGIN MODAL ===================== -->
+<div class="modal-overlay" id="auth-modal" role="dialog" aria-modal="true" aria-expanded="false" aria-label="Sign In or Register">
+  <div class="modal-container" style="width:440px; display:block; padding:32px;">
+    <button class="modal-close" id="close-auth-modal">✕</button>
+    <div class="auth-tabs">
+      <button class="auth-tab-btn active" id="auth-tab-signin">Sign In</button>
+      <button class="auth-tab-btn" id="auth-tab-register">Register</button>
+    </div>
+
+    <!-- SIGN IN FORM -->
+    <form id="signin-form" style="display:flex; flex-direction:column; gap:14px; margin-top:20px;">
+      <div>
+        <label style="font-family:var(--eyebrow); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--maroon-deep); display:block; margin-bottom:4px;">Email Address</label>
+        <input type="email" id="signin-email" placeholder="e.g. admin@weaveverse.com" required style="width:100%; padding:11px 14px; border:1px solid var(--line); font-family:var(--body); font-size:14px; outline:none; background:var(--ivory);">
+      </div>
+      <div>
+        <label style="font-family:var(--eyebrow); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--maroon-deep); display:block; margin-bottom:4px;">Password</label>
+        <input type="password" id="signin-password" placeholder="••••••••" required style="width:100%; padding:11px 14px; border:1px solid var(--line); font-family:var(--body); font-size:14px; outline:none; background:var(--ivory);">
+      </div>
+      <button type="submit" class="btn btn-solid" style="width:100%; justify-content:center; margin-top:6px;">Sign In</button>
+    </form>
+
+    <!-- REGISTER FORM -->
+    <form id="register-form" style="display:none; flex-direction:column; gap:14px; margin-top:20px;">
+      <div>
+        <label style="font-family:var(--eyebrow); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--maroon-deep); display:block; margin-bottom:4px;">Full Name</label>
+        <input type="text" id="reg-name" placeholder="e.g. Priya Sharma" required style="width:100%; padding:11px 14px; border:1px solid var(--line); font-family:var(--body); font-size:14px; outline:none; background:var(--ivory);">
+      </div>
+      <div>
+        <label style="font-family:var(--eyebrow); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--maroon-deep); display:block; margin-bottom:4px;">Email Address</label>
+        <input type="email" id="reg-email" placeholder="e.g. priya@gmail.com" required style="width:100%; padding:11px 14px; border:1px solid var(--line); font-family:var(--body); font-size:14px; outline:none; background:var(--ivory);">
+      </div>
+      <div>
+        <label style="font-family:var(--eyebrow); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--maroon-deep); display:block; margin-bottom:4px;">Password</label>
+        <input type="password" id="reg-password" placeholder="••••••••" required style="width:100%; padding:11px 14px; border:1px solid var(--line); font-family:var(--body); font-size:14px; outline:none; background:var(--ivory);">
+      </div>
+      <div style="font-size:11px; color:var(--brown-soft); margin-top:-2px;">* New accounts automatically default to normal user privileges.</div>
+      <button type="submit" class="btn btn-solid" style="width:100%; justify-content:center; margin-top:4px;">Create Account</button>
+    </form>
+
+    <!-- QUICK DEMO SWITCHER -->
+    <div style="margin-top:24px; padding-top:16px; border-top:1px dashed var(--line); text-align:center;">
+      <div style="font-family:var(--eyebrow); font-size:10px; letter-spacing:0.1em; color:var(--gold); text-transform:uppercase; margin-bottom:10px;">Quick Test Accounts</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <button id="quick-login-admin" type="button" style="padding:8px; font-size:11px; border:1px solid var(--gold); background:var(--cream-soft); color:var(--maroon-deep); cursor:pointer; font-weight:600; border-radius:2px;">⚡ Login as Admin</button>
+        <button id="quick-login-user" type="button" style="padding:8px; font-size:11px; border:1px solid var(--line); background:var(--ivory); color:var(--maroon-deep); cursor:pointer; font-weight:600; border-radius:2px;">⚡ Login as User</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>Added to your bag</span></div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
